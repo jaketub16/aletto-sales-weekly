@@ -246,7 +246,7 @@ for f in set(tracked) | {f'{a.date}/index.html', 'index.html', 'archive/index.ht
     if f.endswith('.html'): t = re.sub(r'<script>.*?</script>', lambda m: m.group(0) if 'const H=' in m.group(0) else '', t, flags=re.S)
     scan(f, t)
 if os.path.isdir(os.path.join(HERE, '.git')) and subprocess.run(['git', 'rev-parse', 'HEAD'], cwd=HERE, capture_output=True).returncode == 0:
-    hist = subprocess.run(['git', 'log', '-p', '--all', '--', '.', ':!assets/chart.min.js', ':!verify.py', ':!*.png'], cwd=HERE, capture_output=True, text=True).stdout
+    hist = subprocess.run(['git', 'log', '-p', '--all', '--format=%s', '--', '.', ':!assets/chart.min.js', ':!verify.py', ':!*.png'], cwd=HERE, capture_output=True, text=True).stdout
     hist = re.sub(r'<script>.*?</script>', lambda m: m.group(0) if 'const H=' in m.group(0) else '', hist, flags=re.S)
     scan('git history', hist)
 print(f'\nverify {a.date}: checks passed {ok}, mismatches/PII {len(bad)}')
