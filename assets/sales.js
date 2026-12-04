@@ -1,0 +1,26 @@
+const ST=location.search.includes('static');if(ST)document.body.classList.add('static');
+const S=[...document.querySelectorAll('.slide')];let cur=0;
+const fmt$=v=>v==null?'—':'$'+Math.round(v).toLocaleString('en-US');
+const MOB=()=>window.innerWidth<=820;
+function showNotes(){const n=S[cur].querySelector('aside.sn');document.getElementById('notesBody').innerHTML=n?n.innerHTML:'<p class="hint">No notes on this slide.</p>'}
+function go(i){i=Math.max(0,Math.min(S.length-1,i));S[cur].classList.remove('active');cur=i;S[cur].classList.add('active');S[cur].scrollTop=0;document.getElementById('pg').textContent=(cur+1)+' / '+S.length;document.getElementById('prog').style.width=((cur+1)/S.length*100)+'%';showNotes();history.replaceState(null,'','#'+(cur+1))}
+document.addEventListener('keydown',e=>{if(['ArrowRight','PageDown',' ','ArrowDown'].includes(e.key)&&!(MOB()&&e.key==='ArrowDown')){e.preventDefault();go(cur+1)}if(['ArrowLeft','PageUp'].includes(e.key)||(e.key==='ArrowUp'&&!MOB())){e.preventDefault();go(cur-1)}if(e.key==='Home')go(0);if(e.key==='End')go(S.length-1);if(e.key==='n'||e.key==='N')document.getElementById('notes').classList.toggle('on')});
+document.getElementById('next').onclick=()=>go(cur+1);document.getElementById('prev').onclick=()=>go(cur-1);document.getElementById('nbtn').onclick=()=>document.getElementById('notes').classList.toggle('on');
+let tx=null,ty=null;document.addEventListener('touchstart',e=>{tx=e.touches[0].clientX;ty=e.touches[0].clientY},{passive:true});document.addEventListener('touchend',e=>{if(tx==null)return;const dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5)go(cur+(dx<0?1:-1));tx=null},{passive:true});
+Chart.defaults.color='#9aa3b5';Chart.defaults.font.family='Inter,-apple-system,BlinkMacSystemFont,Helvetica,Arial';Chart.defaults.font.size=13;Chart.defaults.borderColor='rgba(255,255,255,.07)';
+Chart.defaults.plugins.legend.labels.boxWidth=12;Chart.defaults.plugins.legend.labels.boxHeight=12;
+const AN=ST?false:{duration:900};
+const C={blu:'rgba(96,165,250,.85)',blu2:'rgba(96,165,250,.35)',grn:'rgba(52,211,153,.85)',grn2:'rgba(52,211,153,.35)',vio:'rgba(167,139,250,.85)',gry:'rgba(154,163,181,.45)',amb:'rgba(251,191,36,.85)',amb2:'rgba(251,191,36,.35)',red:'rgba(255,90,90,.85)',pink:'rgba(244,114,182,.85)'};
+function hatch(col){const c=document.createElement('canvas');c.width=c.height=8;const x=c.getContext('2d');x.fillStyle='rgba(251,191,36,.25)';x.fillRect(0,0,8,8);x.strokeStyle=col;x.lineWidth=2.4;x.beginPath();x.moveTo(-2,10);x.lineTo(10,-2);x.stroke();return x.createPattern(c,'repeat')}
+const H=__CH__;
+const base=(o={})=>Object.assign({responsive:true,maintainAspectRatio:false,animation:AN},o);
+const valLbl={id:'valLbl',afterDatasetsDraw(ch,a,o){if(!o||!o.on)return;const x=ch.ctx;x.save();x.fillStyle='#e6e9f0';x.font='600 12px Inter,-apple-system,Arial';const hz=ch.options.indexAxis==='y';ch.data.datasets.forEach((d,i)=>{const m=ch.getDatasetMeta(i);if(m.hidden||d.nolbl)return;if(o.stackTop&&i!==o.stackTop)return;m.data.forEach((b,j)=>{const v=d.data[j];if(v==null||v===0&&!o.zero)return;const t=o.fmt?o.fmt(v,d,j):v;const stk=ch.options.scales&&ch.options.scales.x&&ch.options.scales.x.stacked;if(stk){x.textAlign='center';x.textBaseline='middle';x.fillText(t,hz?(b.x+b.base)/2:b.x,hz?b.y:(b.y+b.base)/2)}else{x.textAlign=hz?'left':'center';x.textBaseline=hz?'middle':'bottom';x.fillText(t,hz?b.x+6:b.x,hz?b.y:b.y-4)}})});x.restore()}};
+Chart.register(valLbl);
+const F=(f,v)=>v==null?'—':f==='$'?fmt$(v):f==='%'?v+'%':f==='k'?'$'+(v>=1e6?(v/1e6).toFixed(2)+'M':Math.round(v/1000)+'k'):f==='h'?v+' h':Number(v).toLocaleString('en-US');
+for(const [id,c] of Object.entries(H.charts)){const el=document.getElementById(id);if(!el)continue;
+ const ds=c.ds.map((d,i)=>{const col=C[d.color]||d.color;const ln=d.type==='line';return {label:d.label,data:d.data,type:d.type,stack:d.stack,nolbl:!!d.nolbl||ln,backgroundColor:ln?col:(d.dash?'rgba(0,0,0,0)':col),borderColor:ln?col:(C[d.border]||col),borderWidth:ln?2:(d.border?1.5:0),borderDash:ln&&d.dash?[6,5]:undefined,borderRadius:ln?0:5,pointRadius:ln?(d.marker?26:4):undefined,pointHoverRadius:ln?(d.marker?28:6):undefined,pointStyle:d.marker?'line':'circle',pointBorderWidth:d.marker?3:1,pointBorderColor:col,showLine:!d.marker,pointBackgroundColor:col,tension:0,fill:false,order:ln?0:1}});
+ new Chart(el,{type:c.type||'bar',data:{labels:c.labels,datasets:ds},options:base({layout:{padding:{top:22,right:c.horiz?40:0}},indexAxis:c.horiz?'y':'x',interaction:{mode:c.mode||'nearest',intersect:c.mode==='index'?false:true},
+  plugins:{legend:{display:c.legend!==false,position:'top',align:'end',labels:{padding:16}},valLbl:{on:c.vals!==false,fmt:v=>F(c.fmt,v),stackTop:c.stackTop,zero:!!c.zero},
+   tooltip:{callbacks:{label:t=>{const d=c.ds[t.datasetIndex];const v=t.raw;return ' '+d.label+': '+F(c.fmt,v)+(d.tips&&d.tips[t.dataIndex]?' · '+d.tips[t.dataIndex]:'')}}}},
+  scales:{x:Object.assign({stacked:!!c.stacked,grid:{display:!!c.horiz}},c.horiz?{beginAtZero:true,max:c.max,ticks:{callback:v=>F(c.fmt,v)}}:{}),y:Object.assign({stacked:!!c.stacked,grid:{display:!c.horiz}},c.horiz?{}:{beginAtZero:true,max:c.max,ticks:{callback:v=>F(c.fmt,v)}})}})})}
+const hh=parseInt(location.hash.slice(1));go(isNaN(hh)?0:hh-1);
