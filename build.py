@@ -141,7 +141,7 @@ def build(wdir):
                   'ds': [{'label': f"This week ({sg['n_this']} Scopes)", 'data': [b[1] for b in sg['this']], 'color': 'vio'}, {'label': f"Last week ({sg['n_prior']} Scopes)", 'data': [b[1] for b in sg['prior']], 'color': 'gry'}]}
     body = f'''<div class="grid g2 fill" style="grid-template-columns:1.3fr 1fr">{chart('cGap', 'How far out the Scope was booked (Strat start → Scope start)', {})}<div class="glass card">{bl(S['scope_bullets'])}</div></div>'''
     slides.append(slide('Scope on the Strat', 'Funnel · BAMFAM on the Strat', S['scope_h'], S['scope_sub'], body, SRC_GHL + ' Scope calendar 🎉 Scope Call; first non-invalid Scope per contact booked from 1 hour before the Strat.',
-                        ['24–48 hours is the handbook rule (the brief said 24–40; see the gaps slide).']))
+                        ['Book the Scope 24–48 hours after the Strat (Jake, 5 Dec; same as the handbook).']))
 
     # 7 scopes held + alignments
     CH['cHeld'] = {'fmt': 'n', 'stacked': True, 'labels': ['Scopes · this week', 'Scopes · last week', 'Alignments · this week', 'Alignments · last week'],
@@ -275,20 +275,31 @@ def archive(weeks):
     weeks = sorted(weeks, key=lambda w: w[0], reverse=True); latest = weeks[0][0]
     open(os.path.join(R, 'index.html'), 'w').write(open(os.path.join(R, latest, 'index.html')).read().replace('href="../archive/"', 'href="archive/"'))
     css = A('base.css') + A('presenter.css') + A('deck.css')
-    rows = ''.join(f'<a class="glass card" href="../{d}/" style="display:block;color:#fff;text-decoration:none;margin-bottom:12px"><div class="lbl">{E(s["title_date"])}{" · latest" if d == latest else ""}</div><b style="font-size:20px">{E(s["week_label"])}</b><p class="hint" style="margin-top:6px;font-size:14px">{E(s["verdict_h"])} · {n} slides</p></a>' for d, s, n in weeks)
+    rows = ''.join(f'<a class="glass card" href="../{d}/" style="display:block;color:#fff;text-decoration:none;margin-bottom:12px"><div class="lbl">{E(s["title_date"])}{" · Mon–Sun status deck" if s.get("status_deck") else " · Friday pack"}{" · latest" if d == latest else ""}</div><b style="font-size:20px">{E(s["week_label"])}</b><p class="hint" style="margin-top:6px;font-size:14px">{E(s["verdict_h"])} · {n} slides</p></a>' for d, s, n in weeks)
     os.makedirs(os.path.join(R, 'archive'), exist_ok=True)
     open(os.path.join(R, 'archive', 'index.html'), 'w').write(f'''<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Aletto · Sales weekly · archive</title><meta name="robots" content="noindex"><style>{css} html,body{{overflow:auto}}</style></head><body><div style="position:relative;z-index:1;max-width:860px;margin:0 auto;padding:6vh 20px"><div class="kicker">Aletto · Friday sales pack</div><h1 style="margin:10px 0 24px">Every week<span class="dot">.</span></h1>{rows}</div></body></html>''')
     print('archive', [w[0] for w in weeks])
 
 
-if __name__ == '__main__':
-    args = sys.argv[1:]
-    targets = sorted(glob.glob(os.path.join(R, 'weeks', '*'))) if (not args or args[0] == '--all') else args
-    built = [build(t) for t in targets]
+def refresh_index(built=()):
+    """Rebuild root index.html (latest deck) + archive from decks already on disk; builds nothing."""
     allw = []
     for w in sorted(glob.glob(os.path.join(R, 'weeks', '*'))):
         s = json.load(open(os.path.join(w, 'story.json')))
         if os.path.exists(os.path.join(R, s['date'], 'index.html')):
             n = next((b[2] for b in built if b[0] == s['date']), open(os.path.join(R, s['date'], 'index.html')).read().count('<section class="slide"'))
             allw.append((s['date'], s, n))
+    for w in sorted(glob.glob(os.path.join(R, 'status-weeks', '*'))):      # Mon-Sun status decks (build_status.py): keep them in the archive and the "latest" root
+        s = json.load(open(os.path.join(w, 'meta.json')))
+        if os.path.exists(os.path.join(R, s['date'], 'index.html')):
+            allw.append((s['date'], dict(s, status_deck=True), open(os.path.join(R, s['date'], 'index.html')).read().count('<section class="slide"')))
     archive(allw)
+
+
+if __name__ == '__main__':
+    args = sys.argv[1:]
+    if args and args[0] == '--index-only':
+        refresh_index(); sys.exit(0)
+    targets = sorted(glob.glob(os.path.join(R, 'weeks', '*'))) if (not args or args[0] == '--all') else args
+    built = [build(t) for t in targets]
+    refresh_index(built)

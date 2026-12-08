@@ -1,0 +1,93 @@
+{
+ "date": "2026-12-07",
+ "title_date": "Mon 1 – Sun 7 Dec 2026",
+ "week_label": "Mon 1 – Sun 7 Dec 2026",
+ "prior_label": "Mon 24 – Sun 30 Nov",
+ "prior_short": "24–30 Nov",
+ "this_short": "1–7 Dec",
+ "cash": {
+  "this": 5000,
+  "prior": 0
+ },
+ "verdict_h": "12 Strats held and a 52% real show rate, up from 45%",
+ "verdict_sub": "Dials were up and +3 more Strats were held than last week. About half the Strats on the calendar still don't happen, and no Scope was booked inside the 24–48 h window. Cash: $5,000, labelled partial.",
+ "funnel_h": "12 held, 9 qualified, 5 Scopes held, 2 Alignments held",
+ "funnel_sub": "Last week it was 9, 8, 5 and 1. Steps are counted in the week they happen.",
+ "funnel_bullets": [
+  "28 Strats booked, 4 invalid, 12 held of 23 that should have met.",
+  "9 of 12 held Strats qualified; 7 booked a Scope on the call.",
+  "Scopes: 5 of 10 due were held. Alignments: 2 of 6.",
+  "Cash: $5,000, partial (last week $0)."
+ ],
+ "show_h": "Real show rate 52%, raw 43%",
+ "show_sub": "12 of the 23 Strats that should have met did. Last week 9 of 20: 45% real, 36% raw.",
+ "dials_h": "1,031 dials and 86 connects; Saloumeh under the weekly floor",
+ "dials_sub": "Last week 868 dials and 64 connects. Both weeks come from the same full call log.",
+ "dials_bullets": [
+  "Rian: 197 dials against a floor of 150 (last week 117); 19 connects (last week 12).",
+  "Saloumeh: 102 dials against a floor of 150 (last week 44); 6 connects (last week 3).",
+  "Jabron: 732 dials against a floor of 500 (last week 707); 61 connects (last week 49)."
+ ],
+ "conf_h": "20 of 24 Strats got a confirmation call; 7 were confirmed",
+ "conf_sub": "59 confirmation calls were made (last week 43). Confirmed is a floor: 4 Strats have no pre-call record.",
+ "conf_bullets": [
+  "59 calls for 24 Strats: about 2.5 calls each (last week 2.1).",
+  "4 Strats never got a call before the meeting (last week 4).",
+  "Confirmed before the call: 7 of 24 (29%), last week 12 of 20 (60%).",
+  "By rep, Rian made 48 confirmation calls and Saloumeh 11."
+ ],
+ "gap_h": "0 of 7 Scopes booked inside the 24–48 h window",
+ "gap_sub": "Standard: book the Scope 24–48 h after the Strat. Last week 0 of 7.",
+ "gap_bullets": [
+  "Median wait from Strat to Scope: 169 h this week (last week 144 h).",
+  "5 of 12 held Strats had no Scope booked on the call (last week 2 of 9).",
+  "0 Scopes were booked under 24 h out and 7 over 48 h out."
+ ],
+ "held_h": "5 Scopes held and 2 Alignments held",
+ "held_sub": "Last week 5 Scopes and 1 Alignment.",
+ "held_bullets": [
+  "Scopes: 5 held, 1 no-show, 4 cancelled of 10 due (last week 5 of 6).",
+  "Alignments: 2 held, 1 no-show, 3 cancelled of 6 due (last week 1 of 4).",
+  "Scopes booked: 7. Alignments booked: 6."
+ ],
+ "cash_h": "$5,000 net-new cash, partial; last week $0",
+ "cash_sub": "Counted by paid date, net-new clients only. Repeat clients are not counted.",
+ "cash_bullets": [
+  "$5,000 landed on Mon 7 Dec: an instalment (second half) of a deal whose first half was paid in November. Labelled partial and counted in December.",
+  "December so far: $5,000 net-new.",
+  "One repeat-client payment landed the same day and is not counted.",
+  "Last week ($0): two repeat-client payments, neither counted."
+ ],
+ "reps_h": "Each rep, this week against last",
+ "gaps_h": "Dials and confirmations are floors; everything else is a straight recount",
+ "gaps": [
+  [
+   "Dial counts changed method",
+   "Dials come from the full GHL call log for both weeks, so they compare with each other. They are higher than the Friday decks, which used a per-conversation pull and counted fewer calls. Do not compare with older decks. 174 of this week's dials and 326 of last week's are dialer-workflow calls by Jabron."
+  ],
+  [
+   "Confirmed is a floor",
+   "The confirmed flag comes from the scorecard's pre-call record. 4 Strats this week and 2 last week have no record and are not counted as confirmed. Confirmation calls are counted as any dial to the lead between booking and the meeting."
+  ],
+  [
+   "Fathom adjustments",
+   "2 Strat(s) this week and 1 last week count as held because Fathom has a recording although GHL says invalid or no outcome. GHL-only showed: 10 this week, 8 last week. 1 Strat(s) marked no-show or cancelled in GHL also have a Fathom recording; left as GHL says."
+  ],
+  [
+   "No outcome logged",
+   "1 Strat(s) this week had no outcome in GHL and no Fathom recording; they are in booked but not in the real rate. Anything logged after Tue 8 Dec 2026, 16:52 Madrid is not included."
+  ],
+  [
+   "Qualified",
+   "Qualified = a Scope booked on the Strat, or the GHL SQL field = Yes; the \"qualified\" tag is used only when the field is blank (the scorecard rule). Show rates never use tags."
+  ],
+  [
+   "Cash",
+   "Net-new client payments by paid date, checked against GHL payments, the paid ledger and Gmail receipts. Low-ticket funnel orders (under $100) and repeat clients are excluded. A wire that is in none of the three would be missed; none was found."
+  ],
+  [
+   "Weeks",
+   "Weeks are Mon–Sun, New York days. Last week (24–30 Nov) is recounted from today's read, so it will not match the Friday decks, which ran Fri–Thu."
+  ]
+ ]
+}

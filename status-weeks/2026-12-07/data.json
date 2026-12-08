@@ -1,0 +1,434 @@
+{
+ "meta": {
+  "built": "Tue 8 Dec 2026, 17:02",
+  "ghl_pulled": "Tue 8 Dec 2026, 16:52",
+  "prior": [
+   "2026-11-24",
+   "2026-11-30"
+  ],
+  "this": [
+   "2026-12-01",
+   "2026-12-07"
+  ],
+  "cash": {
+   "this": 5000,
+   "prior": 0
+  }
+ },
+ "prior": {
+  "strat": {
+   "booked": 25,
+   "invalid": 5,
+   "showed": 9,
+   "noshow": 3,
+   "cancelled": 8,
+   "notlogged": 0,
+   "den": 20,
+   "real": 45,
+   "raw": 36,
+   "fathom_fix": 1,
+   "fathom_on_noshow_cancel": 0,
+   "ghl_only_showed": 8
+  },
+  "strat_by_rep": {
+   "Rian": {
+    "booked": 22,
+    "invalid": 5,
+    "showed": 7,
+    "noshow": 3,
+    "cancelled": 7,
+    "notlogged": 0,
+    "den": 17,
+    "real": 41,
+    "raw": 32,
+    "fathom_fix": 1,
+    "fathom_on_noshow_cancel": 0,
+    "ghl_only_showed": 6
+   },
+   "Saloumeh": {
+    "booked": 3,
+    "invalid": 0,
+    "showed": 2,
+    "noshow": 0,
+    "cancelled": 1,
+    "notlogged": 0,
+    "den": 3,
+    "real": 67,
+    "raw": 67,
+    "fathom_fix": 0,
+    "fathom_on_noshow_cancel": 0,
+    "ghl_only_showed": 2
+   }
+  },
+  "sets": {
+   "Rian": 1,
+   "Saloumeh": 1,
+   "Jabron": 3,
+   "Jake": 0,
+   "prospect": 11,
+   "other": 0
+  },
+  "sets_total_valid": 16,
+  "jabron_sets_held": {
+   "booked": 8,
+   "invalid": 2,
+   "showed": 4,
+   "noshow": 1,
+   "cancelled": 1,
+   "notlogged": 0,
+   "den": 6,
+   "real": 67,
+   "raw": 50,
+   "fathom_fix": 0,
+   "fathom_on_noshow_cancel": 0,
+   "ghl_only_showed": 4
+  },
+  "qualified": {
+   "held": 9,
+   "qual": 8,
+   "scope": 7
+  },
+  "qualified_by_rep": {
+   "Rian": {
+    "held": 7,
+    "qual": 6,
+    "scope": 5
+   },
+   "Saloumeh": {
+    "held": 2,
+    "qual": 2,
+    "scope": 2
+   }
+  },
+  "scope_gaps_h": [
+   23.0,
+   119.8,
+   120.0,
+   144.2,
+   166.0,
+   290.0,
+   500.0
+  ],
+  "scope_in_window": 0,
+  "scope_booked": 8,
+  "scope": {
+   "due": 6,
+   "held": 5,
+   "noshow": 0,
+   "cancelled": 1,
+   "notlogged": 0,
+   "upcoming": 0,
+   "fathom_fix": 0,
+   "invalid": 0
+  },
+  "align": {
+   "due": 4,
+   "held": 1,
+   "noshow": 0,
+   "cancelled": 3,
+   "notlogged": 0,
+   "upcoming": 0,
+   "fathom_fix": 0,
+   "invalid": 0
+  },
+  "align_booked": 3,
+  "dials": {
+   "Rian": {
+    "dials": 117,
+    "connects": 12,
+    "workflow": 0,
+    "by_day": {
+     "2026-11-30": 42,
+     "2026-11-27": 38,
+     "2026-11-26": 1,
+     "2026-11-25": 33,
+     "2026-11-24": 3
+    }
+   },
+   "Saloumeh": {
+    "dials": 44,
+    "connects": 3,
+    "workflow": 0,
+    "by_day": {
+     "2026-11-30": 38,
+     "2026-11-27": 2,
+     "2026-11-24": 4
+    }
+   },
+   "Jabron": {
+    "dials": 707,
+    "connects": 49,
+    "workflow": 326,
+    "by_day": {
+     "2026-11-30": 126,
+     "2026-11-29": 9,
+     "2026-11-28": 6,
+     "2026-11-27": 148,
+     "2026-11-26": 56,
+     "2026-11-25": 195,
+     "2026-11-24": 167
+    }
+   }
+  },
+  "confirm": {
+   "strats": 20,
+   "calls_made": 43,
+   "tried": 16,
+   "reached": 11,
+   "confirmed": 12,
+   "conf_unknown": 2,
+   "never": 4
+  },
+  "confirm_by_rep": {
+   "Rian": {
+    "strats": 17,
+    "calls_made": 39,
+    "tried": 15,
+    "reached": 10,
+    "never": 2,
+    "confirmed": 9,
+    "conf_unknown": 2
+   },
+   "Saloumeh": {
+    "strats": 3,
+    "calls_made": 4,
+    "tried": 1,
+    "reached": 1,
+    "never": 2,
+    "confirmed": 3,
+    "conf_unknown": 0
+   }
+  },
+  "confirm_show": {
+   "conf_den": 12,
+   "conf_showed": 7,
+   "notconf_den": 8,
+   "notconf_showed": 2
+  },
+  "cash_tx": [
+   {
+    "amount": 3433.32,
+    "date": "2026-11-30",
+    "entity": "invoice",
+    "prior_n": 3,
+    "recurring": true
+   },
+   {
+    "amount": 5000,
+    "date": "2026-11-27",
+    "entity": "invoice",
+    "prior_n": 6,
+    "recurring": true
+   }
+  ]
+ },
+ "this": {
+  "strat": {
+   "booked": 28,
+   "invalid": 4,
+   "showed": 12,
+   "noshow": 7,
+   "cancelled": 4,
+   "notlogged": 1,
+   "den": 23,
+   "real": 52,
+   "raw": 43,
+   "fathom_fix": 2,
+   "fathom_on_noshow_cancel": 1,
+   "ghl_only_showed": 10
+  },
+  "strat_by_rep": {
+   "Rian": {
+    "booked": 24,
+    "invalid": 4,
+    "showed": 9,
+    "noshow": 7,
+    "cancelled": 3,
+    "notlogged": 1,
+    "den": 19,
+    "real": 47,
+    "raw": 38,
+    "fathom_fix": 1,
+    "fathom_on_noshow_cancel": 1,
+    "ghl_only_showed": 8
+   },
+   "Saloumeh": {
+    "booked": 4,
+    "invalid": 0,
+    "showed": 3,
+    "noshow": 0,
+    "cancelled": 1,
+    "notlogged": 0,
+    "den": 4,
+    "real": 75,
+    "raw": 75,
+    "fathom_fix": 1,
+    "fathom_on_noshow_cancel": 0,
+    "ghl_only_showed": 2
+   }
+  },
+  "sets": {
+   "Rian": 4,
+   "Saloumeh": 0,
+   "Jabron": 6,
+   "Jake": 1,
+   "prospect": 12,
+   "other": 0
+  },
+  "sets_total_valid": 23,
+  "jabron_sets_held": {
+   "booked": 8,
+   "invalid": 2,
+   "showed": 1,
+   "noshow": 4,
+   "cancelled": 1,
+   "notlogged": 0,
+   "den": 6,
+   "real": 17,
+   "raw": 12,
+   "fathom_fix": 0,
+   "fathom_on_noshow_cancel": 0,
+   "ghl_only_showed": 1
+  },
+  "qualified": {
+   "held": 12,
+   "qual": 9,
+   "scope": 7
+  },
+  "qualified_by_rep": {
+   "Rian": {
+    "held": 9,
+    "qual": 6,
+    "scope": 4
+   },
+   "Saloumeh": {
+    "held": 3,
+    "qual": 3,
+    "scope": 3
+   }
+  },
+  "scope_gaps_h": [
+   69.0,
+   97.0,
+   121.5,
+   169.0,
+   204.5,
+   264.0,
+   267.2
+  ],
+  "scope_in_window": 0,
+  "scope_booked": 7,
+  "scope": {
+   "due": 10,
+   "held": 5,
+   "noshow": 1,
+   "cancelled": 4,
+   "notlogged": 0,
+   "upcoming": 0,
+   "fathom_fix": 0,
+   "invalid": 0
+  },
+  "align": {
+   "due": 6,
+   "held": 2,
+   "noshow": 1,
+   "cancelled": 3,
+   "notlogged": 0,
+   "upcoming": 0,
+   "fathom_fix": 0,
+   "invalid": 0
+  },
+  "align_booked": 6,
+  "dials": {
+   "Rian": {
+    "dials": 197,
+    "connects": 19,
+    "workflow": 0,
+    "by_day": {
+     "2026-12-07": 31,
+     "2026-12-05": 7,
+     "2026-12-04": 28,
+     "2026-12-03": 86,
+     "2026-12-02": 26,
+     "2026-12-01": 19
+    }
+   },
+   "Saloumeh": {
+    "dials": 102,
+    "connects": 6,
+    "workflow": 0,
+    "by_day": {
+     "2026-12-07": 12,
+     "2026-12-04": 23,
+     "2026-12-02": 39,
+     "2026-12-01": 28
+    }
+   },
+   "Jabron": {
+    "dials": 732,
+    "connects": 61,
+    "workflow": 174,
+    "by_day": {
+     "2026-12-07": 109,
+     "2026-12-06": 15,
+     "2026-12-05": 22,
+     "2026-12-04": 111,
+     "2026-12-03": 176,
+     "2026-12-02": 105,
+     "2026-12-01": 194
+    }
+   }
+  },
+  "confirm": {
+   "strats": 24,
+   "calls_made": 59,
+   "tried": 20,
+   "reached": 17,
+   "confirmed": 7,
+   "conf_unknown": 4,
+   "never": 4
+  },
+  "confirm_by_rep": {
+   "Rian": {
+    "strats": 20,
+    "calls_made": 48,
+    "tried": 16,
+    "reached": 13,
+    "never": 4,
+    "confirmed": 5,
+    "conf_unknown": 4
+   },
+   "Saloumeh": {
+    "strats": 4,
+    "calls_made": 11,
+    "tried": 4,
+    "reached": 4,
+    "never": 0,
+    "confirmed": 2,
+    "conf_unknown": 0
+   }
+  },
+  "confirm_show": {
+   "notconf_den": 16,
+   "notconf_showed": 10,
+   "conf_den": 7,
+   "conf_showed": 2
+  },
+  "cash_tx": [
+   {
+    "amount": 2000,
+    "date": "2026-12-07",
+    "entity": "invoice",
+    "prior_n": 2,
+    "recurring": true
+   },
+   {
+    "amount": 5000,
+    "date": "2026-12-07",
+    "entity": "invoice",
+    "prior_n": 1,
+    "recurring": false
+   }
+  ]
+ }
+}

@@ -28,8 +28,15 @@ recount from raw pulls + deck literal checks + chart JSON checks + PII scan of f
 
 ## Definitions
 - Show rate = showed ÷ (showed + no-show + cancelled), from GHL outcome; invalid out. Fathom-recorded "invalid" Strats count as held.
-- Scope booked on the Strat (BAMFAM) = non-invalid Scope created from 1 h before the Strat. Wait = Strat start → Scope start; handbook window 24–48 h.
+- Scope booked on the Strat (BAMFAM) = non-invalid Scope created from 1 h before the Strat. Wait = Strat start → Scope start; the rule is 24–48 h after the Strat (Jake, 5 Dec 2026; same as the handbook).
 - Set = valid Strat a rep created in the week (booking date), any channel. Target 12 / week per apprentice (Jake, 4 Dec 2026).
 - Net-new book rate = new leads (≤7 days in GHL) who booked within 24 h of a 60 s+ call. Connect = completed call > 59 s.
 - Net new closed = cash received from a new client by paid date; repeat and upsell excluded. December list = likely (invoiced), possible, at risk, long shot.
 - Last week is restated from the latest read where raw data exists (calendars, dialer); otherwise as published on the prior Friday (labelled on slide 16).
+
+## Mon–Sun status deck (added 8 Dec 2026)
+Weekly status deck for the Tuesday status meeting (Mon–Sun New York week vs the week before), merged by Masterman into the combined deck for Yona. 11 slides, numbers only.
+- Live: `/<Sunday YYYY-MM-DD>/` (first one: `/2026-12-07/`); the root `/` and `/archive/` show the newest deck of either kind.
+- Code: `build_status.py` (HTML from `status-weeks/<date>/data.json` + `meta.json`), `publish_status.sh`. Numbers are made by `/workspace/aletto-sales-weekly-status/` (`pull.py` REST GETs, `compute.py`, independent recount `verify.py`, deck-literal check `verify_deck.py`, `make_story.py`, `pii_scan.py`); that folder holds raw GHL pulls with personal data, so it is NOT in this repo.
+- Definitions: real show rate = showed ÷ (showed + no-show + cancelled); raw = showed ÷ all Strats booked; outcome from the GHL appointment status (Fathom recording lifts an invalid / no-outcome Strat to held). Dials = outbound calls from the full GHL call-log export (not comparable with the Friday decks). Cash = net-new client payments by paid date (GHL + paid ledger + Gmail); partials labelled; repeat clients out. Scope standard 24–48 h.
+- `python3 build.py --index-only` refreshes the root and archive without rebuilding or republishing any deck.
