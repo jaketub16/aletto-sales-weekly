@@ -1,0 +1,192 @@
+{
+ "date": "2026-12-11",
+ "title_date": "Fri 11 Dec 2026",
+ "week_label": "Fri 4 Dec – Thu 10 Dec 2026",
+ "prior_label": "Fri 27 Nov – Thu 3 Dec",
+ "verdict_h": "$20,000 collected, the first net-new cash since 19 Nov, but $268,103 is still to go on the $320k goal with 21 days left",
+ "verdict_sub": "$51,897 of $320,000 closed since 1 Nov (16%), 21 days left: about $89,368 a week, or 4.5 deals a week at $20k. December so far: $20,000 of $160,000 (2 of 8 deals).",
+ "verdict_flags": [
+  [
+   "g",
+   "$20,000 paid in 2 payments",
+   "A $15,000 first payment (Wed 9 Dec) and a $5,000 second half from a November client (Mon 7 Dec, partial). $55,000 more is invoiced and unpaid."
+  ],
+  [
+   "r",
+   "Only 1 of 8 Alignments held, 2 of 7 Scopes held",
+   "7 Alignments were cancelled and only 2 are rebooked (both for Fri 18 Dec). Calls that don't happen can't close."
+  ],
+  [
+   "a",
+   "Show rate 40% (8 of 20), from 38%",
+   "Prospect-booked Strats showed 6 of 10; Strats set by another rep showed 0 of 6. Sets: 8 vs a 36 target."
+  ]
+ ],
+ "cash_h": "$20,000 net-new cash this week; the $55,000 invoiced and unpaid would lift us to $106,897 (33%)",
+ "cash_sub": "Net new closed = money received from a new client, by paid date (New York). Signed or Won alone doesn't count. Repeat and upsell payments are left out. A partial payment counts in the week it's paid, labelled partial.",
+ "cash_bullets": [
+  "Paid this week: <b>$15,000</b> (Wed 9 Dec) and <b>$5,000</b> partial (Mon 7 Dec). So far: <b>5 payments, $51,897</b>.",
+  "Needed now: <b>$89,368 a week</b> for 3 weeks (last Friday it was $72,026 a week), about <b>14 more $20k deals</b>.",
+  "<b>3 invoices, $55,000</b>, are out and unpaid. December: <b>$20,000 of $160,000</b>, 2 of 8 deals."
+ ],
+ "funnel_h": "The leak moved down the funnel: 31 Strats booked, 8 held (40%), 4 Scopes booked, 1 Alignment held",
+ "funnel_sub": "Each step is this week (last week). Last week is restated from today's GHL read, so a few outcomes changed since the 4 Dec report.",
+ "funnel_bullets": [
+  "Strats booked rose to <b>31</b> (26). Held stayed at <b>8</b> (8): <b>7 invalid</b> and <b>4 with no outcome logged</b>.",
+  "Scope on the call: <b>4 of 8</b> shows (50%), last week 6 of 8 (75%).",
+  "Scopes held fell to <b>2 of 7</b> (6 of 10). Alignments held: <b>1 of 8</b>, with <b>7 cancelled</b>."
+ ],
+ "show_h": "Show rate 40% (8 of 20), up from 38%: prospect-booked Strats showed 6 of 10, rep-set ones 2 of 10",
+ "show_sub": "Show rate = showed ÷ (showed + no-show + cancelled), from the outcome in GHL. Invalid bookings are left out. By who booked the Strat, this week vs last week's report.",
+ "show_bullets": [
+  "Rian <b>7 of 16 (44%)</b>, from 5 of 16. Saloumeh <b>1 of 4 (25%)</b>, from 3 of 5.",
+  "Strats set by another rep showed <b>0 of 6</b>. Self-set Strats showed <b>2 of 4</b>.",
+  "Only <b>3</b> Strats were confirmed before the call, and none of them showed. 8-week average: <b>48%</b> (82 of 171)."
+ ],
+ "scope_h": "4 of 8 shows booked a Scope on the call (50% vs the 80% target); 1 inside 24–48 hours, median wait 3.5 days",
+ "scope_sub": "BAMFAM on the Strat = a Scope booked from 1 hour before the Strat onward. Wait = Strat start to Scope start. The handbook says book the Scope live, 24–48 hours out.",
+ "scope_bullets": [
+  "Rian: <b>4 of 7</b> shows booked a Scope (57%). Saloumeh: <b>0 of 1</b>.",
+  "Last week (restated): 6 of 8, <b>0</b> inside 24–48 hours, median wait <b>6.1 days</b>.",
+  "Waits got shorter: <b>3 of 4</b> Scopes were set inside 5 days. Long waits give the buyer time to cool off."
+ ],
+ "held_h": "Only 2 of 7 Scopes held (29%, from 6 of 10) and 1 of 8 Alignments held",
+ "held_sub": "Calls due this week by meeting date, by outcome in GHL. Held = showed.",
+ "held_bullets": [
+  "Jake hosted <b>5 Scopes</b> and held 2 (1 cancelled, 2 not logged yet). Rian's 2 Scopes were both cancelled.",
+  "<b>7 Alignments</b> were booked this week (6 last week). <b>10 Alignments</b> and <b>7 Scopes</b> are on the calendar ahead.",
+  "Closes this week: <b>2 payments</b> (0). The Alignments ahead are where the rest of December's money is."
+ ],
+ "dials_h": "750 rep dials (-11%) and 39 connects (from 78); Jabron cleared his 500 floor, Rian made 113 and Saloumeh 87 of their 150",
+ "dials_sub": "Outbound calls from the GHL dialer, Fri–Thu New York time. Connect = a completed call longer than 59 seconds. Bars: this week vs last week; the line is each rep's weekly floor.",
+ "dials_bullets": [
+  "Jabron: <b>550 dials</b> (585), <b>24 connects</b> (52), 3 of 5 days over 100.",
+  "Rian: <b>113</b> (154), under his floor. Saloumeh: <b>87</b> (100), with <b>0 dials on Wed 9 Dec</b>.",
+  "Connect rate <b>5%</b> (39 of 750), down from 9% (78 of 839). Last week is restated from the full call log."
+ ],
+ "stl_h": "64% of new leads got a call inside 5 minutes (from 75%); 22% of net-new connects booked (5 of 23) vs 40%",
+ "stl_sub": "Speed to lead = time from the lead landing in GHL to its first outbound call, in business minutes (Mon–Fri 09:00–18:00 NY). Net-new book rate = new leads (in GHL 7 days or less) who booked a Strat within 24 hours of a 60-second-plus call.",
+ "stl_bullets": [
+  "Jabron made <b>115 of 163</b> of his first calls inside 5 minutes. Overall <b>52 were late</b> and <b>15 never called</b> (5 had no owner).",
+  "Net-new booked: Jabron <b>4 of 19</b>, Rian <b>1 of 3</b>, Saloumeh <b>0 of 1</b>. Last week <b>3 of 35 (9%)</b>.",
+  "<b>118</b> new leads had no phone number, so they have no speed-to-lead clock."
+ ],
+ "sets_h": "Reps booked 8 sets vs a 36 target (12 each): Rian 2, Jabron 5, Saloumeh 1",
+ "sets_sub": "A set = a valid Strat a rep booked this week (by booking date), from any channel: call, text or email. Invalid bookings are left out. Target: 12 a week per apprentice.",
+ "sets_bullets": [
+  "Last week (restated): <b>7</b> (Rian 4, Jabron 2, Saloumeh 1). Prospects booked <b>13 more</b> themselves through the link (8 last week).",
+  "Jabron's sets that met this week: <b>0 of 5 showed</b> (2 of 6 last week).",
+  "At 12 a week each, the three reps would add <b>28 more Strats a week</b>."
+ ],
+ "reps_h": "Rian took 23 of 31 Strats and showed 44%; Jabron led with 550 dials and 5 sets; Saloumeh held 1 of 4",
+ "reps_sub": "This week (last week). Jake is the only closer, so he's off the rep rows. Strat takers: Rian, Saloumeh. Setter: Jabron.",
+ "cook_h": "Cook & clean fell to 36% (from 60%); 2 calls with no Fathom recording (from 1) and 4 with no BAMFAM (from 2)",
+ "cook_sub": "Cook & clean = share of the rep-entered GHL fields done after a held Strat (13 items) or Scope (17 items), Jake's 1 Dec gold standard. One row per person per call type. BAMFAM = next meeting booked on the call.",
+ "cook_bullets": [
+  "Rian: <b>31%</b> (65%) across 7 calls. Saloumeh: <b>31%</b> (49%) on 1 Strat.",
+  "Jake's 2 Scopes: <b>50%</b> (59%).",
+  "Fathom: <b>9 of 11</b> held calls recorded. Missing: 2 Strats (Rian)."
+ ],
+ "wl_h": "Keep Jabron's volume; stop letting Alignments slide; start confirming every Strat and Alignment the day before",
+ "wl": {
+  "keep": [
+   [
+    "Jabron",
+    "550 dials, 3 days over 100, 115 first calls inside 5 minutes and 4 net-new bookings. Keep it."
+   ],
+   [
+    "Rian",
+    "7 of 16 Strats held (from 5 of 16) and 4 Scopes booked on the call. Keep asking for the Scope live."
+   ],
+   [
+    "Team",
+    "$20,000 collected. Keep chasing every open invoice until it's paid."
+   ]
+  ],
+  "stop": [
+   [
+    "Rian, Saloumeh",
+    "7 of 8 Alignments cancelled, 5 with no new time. Stop letting the decision call move without a reason and a new time."
+   ],
+   [
+    "Rian",
+    "2 held Strats with no Fathom recording. Stop running a Strat without recording it."
+   ],
+   [
+    "Saloumeh",
+    "0 dials on Wed 9 Dec and 87 for the week. Stop days without an outbound block."
+   ]
+  ],
+  "start": [
+   [
+    "Rian, Saloumeh",
+    "Confirm every Alignment the day before, with the decision maker on it."
+   ],
+   [
+    "Rian, Jabron",
+    "Confirmation call the day before every rep-set Strat (0 of 6 showed); cancel and rebook any that don't confirm."
+   ],
+   [
+    "All three",
+    "2–3 sets a day in a daily set block, toward 12 a week (8 vs 36)."
+   ]
+  ]
+ },
+ "pipe_h": "December could add $155,000 if every likely and possible deal pays: $35,000 likely, $120,000 possible",
+ "pipe_sub": "Open deals in the Sales Pipeline by stage, unweighted (stage probabilities aren't set yet), this week vs last Friday. December list: deals that can pay by 31 Dec, by confidence. No names on this public page.",
+ "pipe_bullets": [
+  "Open pipeline: <b>$2,211,440 in 106 deals</b> (last Friday $2,176,440 in 104). Alignment Call holds <b>16 deals ($355,000)</b>.",
+  "<b>6 of 9</b> Alignment Call Done deals haven't moved in 20+ days ($180,000 sits in that stage).",
+  "Likely + possible = <b>$155,000</b> on top of the $20,000 paid. Another $40,000 is at risk and $80,000 is a long shot."
+ ],
+ "recs_h": "6 moves for the $268,103 gap, each waiting on Jake's go",
+ "recs": [
+  [
+   "Alignment confirmations",
+   "A confirmation the day before every Alignment, decision maker named on it, and a same-day rebook when it moves. 7 of 8 were cancelled this week."
+  ],
+  [
+   "Chase the $55,000",
+   "Get the 3 open invoices paid before the holidays. One client has said the money lands in early January."
+  ],
+  [
+   "Confirm or cancel every Strat",
+   "A confirmation call the day before each Strat, and a cancel-and-rebook when there's no reply 12 hours out. Rep-set Strats showed 0 of 6."
+  ],
+  [
+   "Record every held call",
+   "Fathom on every Strat, Scope and Alignment. 2 held Strats had no recording this week."
+  ],
+  [
+   "Daily set block and dial minimum",
+   "2–3 sets a day in a fixed block, and a 30-dial-a-day minimum for Strat takers (Rian 113, Saloumeh 87 this week)."
+  ],
+  [
+   "Log every outcome the same day",
+   "4 Strats and 2 Scopes had no outcome in GHL by Friday, which hides real shows and no-shows."
+  ]
+ ],
+ "gaps_h": "5 things we can't see yet, and where they touch the numbers",
+ "gaps": [
+  [
+   "Outcomes not logged",
+   "4 Strats and 2 Scopes this week still have no outcome in GHL. 2 of those Strats are in Fathom, so the real show rate may be a little higher."
+  ],
+  [
+   "Last week is restated",
+   "Last week's show rate was published as 41% (9 of 22); today's GHL read gives 38% (8 of 21) after re-marks. Last week's dials are restated from the full call log (839). The by-source split, speed to lead and net-new rate use the 4 Dec report."
+  ],
+  [
+   "Calls off the dialer",
+   "Dials and connects come from the GHL dialer only. Calls from personal phones or WhatsApp aren't counted. Jabron's dialer calls aren't recorded in Fathom."
+  ],
+  [
+   "Cook & clean sample",
+   "One row per person per call type (latest), so 10 rows for 11 held calls. Note items read before the last notes pull count as unknown."
+  ],
+  [
+   "Unweighted pipeline",
+   "Stage probabilities aren't confirmed, so the pipeline is shown at full value. The December list is a judgment call from notes, invoices and Fathom."
+  ]
+ ]
+}

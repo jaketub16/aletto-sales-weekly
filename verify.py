@@ -17,7 +17,7 @@ ap.add_argument('--skip-concise', action='store_true', help='only for debugging;
 a = ap.parse_args()
 HERE = os.path.dirname(os.path.abspath(__file__))
 A_, B_ = map(date.fromisoformat, a.this); PA, PB = map(date.fromisoformat, a.prior)
-FR = '/workspace/sales-site/weekly-concise-1204/fresh/'
+FR = '/workspace/sales-site/weekly-concise-1211/fresh/'
 NY = ZoneInfo('America/New_York')
 ts = lambda s: datetime.fromisoformat(s.replace('Z', '+00:00')).astimezone(NY)
 pc = lambda n, d: round(100 * n / d) if d else None
@@ -42,7 +42,7 @@ def shown(name, s):
 
 # ---------- 1. the source build's own independent recount ----------
 if not a.skip_concise:
-    r = subprocess.run([sys.executable, 'verify_concise.py'], cwd='/workspace/sales-site/weekly-concise-1204', capture_output=True, text=True)
+    r = subprocess.run([sys.executable, 'verify_concise.py'], cwd='/workspace/sales-site/weekly-concise-1211', capture_output=True, text=True)
     m = re.search(r'checks passed: (\d+)\s+mismatches: (\d+)', r.stdout)
     print('verify_concise.py:', m.group(0) if m else r.stdout[-400:])
     if r.returncode != 0 or not m or m.group(2) != '0': bad.append(('verify_concise.py', 'exit', r.returncode, (m.group(0) if m else 'no summary')))
@@ -54,7 +54,7 @@ ev = lambda k: json.load(open(FR + f'cal_{k}.json'))['events']
 S1 = {}
 for k in ('main', 'sdr', 'bot', 'extended'):
     for e in ev(k): S1[e['id']] = e
-fa = open('/workspace/scorecard/data/2026-12-04-wk/fathom.json').read()
+fa = open('/workspace/scorecard/data/2026-12-11-wk/fathom.json').read()
 fath = {(re.search(r'Strategy Call \| (\d{4}-\d\d-\d\d)', l).group(1), l.split(' x Aletto')[0].replace('📈', '').lstrip('- ').strip()) for l in fa.splitlines() if 'Strategy Call' in l and ' x Aletto' in l}
 SCOPE, ALIGN = ev('scope'), ev('alignment')
 
@@ -103,7 +103,7 @@ for r_ in ('Rian', 'Saloumeh', 'Jabron'):
 chk('prospect self-booked', (T['sets']['prospect'], P['sets']['prospect']), (D['sets_other']['prospect'], D['sets_other']['prior_prospect']))
 bk = lambda w: [sum(1 for h in w if h < 24), sum(1 for h in w if 24 <= h <= 48), sum(1 for h in w if 48 < h <= 120), sum(1 for h in w if 120 < h <= 168), sum(1 for h in w if h > 168)]
 chk('scope wait buckets this', bk(T['waits']), [b[1] for b in D['scope_gap']['this']]); chk('scope wait buckets prior', bk(P['waits']), [b[1] for b in D['scope_gap']['prior']])
-chk('median wait this (days)', round(statistics.median(T['waits']) / 24, 1), 5.4); chk('median wait prior (days)', round(statistics.median(P['waits']) / 24, 1), 7.0)
+chk('median wait this (days)', round(statistics.median(T['waits']) / 24, 1), round(D['scope_gap']['median_this'] / 24, 1)); chk('median wait prior (days)', round(statistics.median(P['waits']) / 24, 1), round(D['scope_gap']['median_prior'] / 24, 1))
 
 # dials / connects from raw dialer call files (both weeks)
 def Lj(p):
@@ -144,7 +144,10 @@ for os_ in per.values():
     o = max(os_, key=lambda o: pos[o['pipelineStageId']]); cnt[nm[o['pipelineStageId']]] += 1; val[nm[o['pipelineStageId']]] += o['monetaryValue'] or 0
 for s, n, v in D['pipe']: chk('pipe ' + s, (cnt[s], val[s]), (n, v))
 chk('pipe total', (sum(cnt.values()), sum(val.values())), tuple(D['pipe_tot']))
-inv = [x for x in json.load(open(FR + 'invoices.json'))['invoices'] if x['status'] == 'sent' and x['total'] > 0 and x['total'] >= 10000]
+_tr = json.load(open(FR + 'transactions.json'))['data']
+_paid = {(x.get('contactId'), round(x['amount'])) for x in _tr if x['status'] == 'succeeded' and x['createdAt'][:10] >= '2026-11-15'}
+inv = [x for x in json.load(open(FR + 'invoices.json'))['invoices'] if x['status'] == 'sent' and x['total'] >= 10000 and x['issueDate'][:10] >= '2026-11-15'
+       and ((x.get('contactDetails') or {}).get('id'), round(x['total'])) not in _paid]
 chk('open net-new invoices $ (>= $10k, sent)', sum(x['total'] for x in inv), D['number']['open_invoices_total'])
 
 # ---------- 2b. the numbers printed on the deck ----------
@@ -153,31 +156,36 @@ dl = D['dials']; reps = ['Rian', 'Saloumeh', 'Jabron']
 tot_d, tot_dp = sum(dl[r]['dials'] for r in reps), sum(dl[r]['prior_dials'] for r in reps)
 tot_c, tot_cp = sum(dl[r]['connects'] for r in reps), sum(dl[r]['prior_connects'] for r in reps)
 sets_t = sum(D['sets'][r]['this'] for r in reps)
+_md = lambda h: f"{h / 24:.1f} days"
 lit = [
-    ('closed', M(N['closed'])), ('gap', M(N['gap'])), ('goal pct', f"({N['pct']}%)"), ('per week', M(N['per_week'])), ('Dec', '$0 of $160,000'), ('if paid', M(N['if_paid'])), ('if paid %', f"({N['if_paid_pct']}%)"),
-    ('invoiced', M(N['open_invoices_total'])), ('prior per week', M(N['prior_per_week'])),
-    ('show headline', f"Show rate fell to {T['rate']}%, from {P['rate']}%"), ('show 9 of 22', f"Show rate {T['rate']}% ({T['showed']} of {T['den']})"),
+    ('closed', M(N['closed'])), ('gap', M(N['gap'])), ('goal pct', f"({N['pct']}%)"), ('per week', M(N['per_week'])), ('Dec', f"{M(N['dec_closed'])} of $160,000"), ('if paid', M(N['if_paid'])), ('if paid %', f"({N['if_paid_pct']}%)"),
+    ('invoiced', M(N['open_invoices_total'])), ('prior per week', M(N['prior_per_week'])), ('week cash', M(N['week_closed'])),
+    ('show headline', f"Show rate {T['rate']}% ({T['showed']} of {T['den']}), up from {P['rate']}%"),
     ('funnel headline', f"{T['booked']} Strats booked, {T['showed']} held ({T['rate']}%), {sum(T['deliv'].values())} Scopes booked, {T['align']['showed']} Alignment held"),
     ('scope headline', f"{sum(T['deliv'].values())} of {T['showed']} shows booked a Scope on the call ({pc(sum(T['deliv'].values()), T['showed'])}% vs the 80% target)"),
     ('scope held headline', f"Only {T['scope']['showed']} of {sum(T['scope'].values())} Scopes held ({pc(T['scope']['showed'], sum(T['scope'].values()))}%, from {P['scope']['showed']} of {sum(P['scope'].values())})"),
     ('align headline', f"{T['align']['showed']} of {sum(T['align'].values())} Alignments held"),
-    ('dials headline', f"{tot_d} rep dials (+{round((tot_d - tot_dp) / tot_dp * 100)}%) and {tot_c} connects (from {tot_cp})"),
+    ('align cancelled', f"{T['align']['cancelled']} of {sum(T['align'].values())} Alignments cancelled"),
+    ('dials headline', f"{tot_d} rep dials ({round((tot_d - tot_dp) / tot_dp * 100):+d}%) and {tot_c} connects (from {tot_cp})"),
     ('connect rate', f"{pc(tot_c, tot_d)}% ({tot_c} of {tot_d})"), ('prior connect rate', f"from {pc(tot_cp, tot_dp)}% ({tot_cp} of {tot_dp})"),
     ('stl headline', f"{D['stl']['pct']}% of new leads got a call inside 5 minutes (from {D['stl']['prior_pct']}%)"),
-    ('netnew headline', f"only {D['netnew']['pct']}% of net-new connects booked ({D['netnew']['booked']} of {D['netnew']['connects']}) vs {D['netnew']['target']}%"),
+    ('netnew headline', f"{D['netnew']['pct']}% of net-new connects booked ({D['netnew']['booked']} of {D['netnew']['connects']}) vs {D['netnew']['target']}%"),
     ('sets headline', f"Reps booked {sets_t} sets vs a 36 target (12 each): Rian {T['sets']['Rian']}, Jabron {T['sets']['Jabron']}, Saloumeh {T['sets']['Saloumeh']}"),
-    ('reps headline', f"Rian took {T['rep']['Rian'][2]} of {T['booked']} Strats but only {pc(*T['rep']['Rian'][:2])}% showed"),
-    ('cook headline', f"Cook & clean rose to {D['cook']['this']['_team']['pct']}% (from {D['cook']['prior']['_team']['pct']}%)"),
-    ('cook fathom', f"{D['cook']['this']['_team']['no_rec']} call with no Fathom recording (from {D['cook']['prior']['_team']['no_rec']})"),
+    ('reps headline', f"Rian took {T['rep']['Rian'][2]} of {T['booked']} Strats and showed {pc(*T['rep']['Rian'][:2])}%"),
+    ('cook headline', f"Cook & clean fell to {D['cook']['this']['_team']['pct']}% (from {D['cook']['prior']['_team']['pct']}%)"),
+    ('cook fathom', f"{D['cook']['this']['_team']['no_rec']} calls with no Fathom recording (from {D['cook']['prior']['_team']['no_rec']})"),
     ('cook bamfam', f"{D['cook']['this']['_team']['no_bamfam']} with no BAMFAM (from {D['cook']['prior']['_team']['no_bamfam']})"),
     ('pipe total', f"{M(D['pipe_tot'][1])} in {D['pipe_tot'][0]} deals"), ('pipe prior', f"{M(D['pipe_tot_prior'][1])} in {D['pipe_tot_prior'][0]}"),
-    ('dec likely+possible', f"December can reach {M(D['dec']['likely'] + D['dec']['possible'])} of $160,000"),
+    ('dec likely+possible', f"December could add {M(D['dec']['likely'] + D['dec']['possible'])}"),
     ('dec likely', M(D['dec']['likely'])), ('dec possible', M(D['dec']['possible'])), ('stale align done', f"{D['stale_alignment_done']['stale']} of {D['stale_alignment_done']['n']}"),
-    ('fathom 14 of 16', f"{D['cook']['rec_recorded']} of {D['cook']['rec_held']}"), ('median', '5.4 days'), ('median prior', '7.0 days'),
+    ('fathom held', f"{D['cook']['rec_recorded']} of {D['cook']['rec_held']}"), ('median', _md(statistics.median(T['waits']))), ('median prior', _md(statistics.median(P['waits']))),
 ]
 for n_, s_ in lit: shown(n_, s_)
 # chart JSON = recount
-chk('chart funnel', CHJ['cFun']['ds'][0]['data'], [T['booked'], T['showed'], sum(T['deliv'].values()), T['scope']['showed'], T['align']['showed'], 0])
+_led = json.load(open('/workspace/sales-site/curated/paid_net_new.json'))['entries']
+_closes = sum(1 for e in _led if e['kind'] == 'net_new' and A_ <= date.fromisoformat(e['paid']) <= B_ and 'partial' not in e.get('company', '').lower())
+chk('week cash (ledger)', round(sum(e['amount'] for e in _led if e['kind'] == 'net_new' and A_ <= date.fromisoformat(e['paid']) <= B_)), N['week_closed'])
+chk('chart funnel', CHJ['cFun']['ds'][0]['data'], [T['booked'], T['showed'], sum(T['deliv'].values()), T['scope']['showed'], T['align']['showed'], _closes])
 chk('chart dials', CHJ['cDials']['ds'][0]['data'], [dl[r]['dials'] for r in reps]); chk('chart sets', CHJ['cSets']['ds'][0]['data'], [T['sets'][r] for r in reps])
 chk('chart gap', CHJ['cGap']['ds'][0]['data'], bk(T['waits'])); chk('chart pipe', CHJ['cPipe']['ds'][0]['data'], [val[s] for s, _, _ in D['pipe']])
 chk('slide count', HT.count('<section class="slide"'), 16)
@@ -215,19 +223,19 @@ def whos(o):
             yield from whos(v)
     elif isinstance(o, list):
         for v in o: yield from whos(v)
-for f in ('/workspace/sales-site/data/weekly-2026-11-27_to_2026-12-03/report.json', '/workspace/sales-site/data/weekly-2026-11-20_to_2026-11-26/report.json', '/workspace/sales-site/data/weekly-2026-11-27_to_2026-12-03/concise.json'):
+for f in ('/workspace/sales-site/data/weekly-2026-12-04_to_2026-12-10/report.json', '/workspace/sales-site/data/weekly-2026-11-27_to_2026-12-03/report.json', '/workspace/sales-site/data/weekly-2026-11-20_to_2026-11-26/report.json', '/workspace/sales-site/data/weekly-2026-11-27_to_2026-12-03/concise.json', '/workspace/sales-site/data/weekly-2026-12-04_to_2026-12-10/concise.json'):
     for w in whos(json.load(open(f))):
         for part in re.split(r'\s*/\s*', w):
             if re.fullmatch(r"[A-Z][\w'’-]+ [A-Z][a-z]?\.", part.strip()) and part.split()[0].lower() not in ALLOW: short.add(part.strip().lower())
 short = {s for s in short if s.split()[0] not in ALLOW}
-cos = {c for c in cos if c not in ('sales', 'founder', 'owner', 'n/a', 'none', 'self employed', 'self-employed')}
+cos = {c for c in cos if c not in ('sales', 'founder', 'owner', 'n/a', 'none', 'self employed', 'self-employed', 'after', 'independent')}  # 11 Dec: generic words typed as company names
 print(f'PII lists: {len(full)} full names, {len(short)} short names, {len(cos)} companies, {len(ids)} ids')
 
 EMAIL = re.compile(r'[\w.+-]+@[\w-]+\.[\w.]+'); PHONE = re.compile(r'(?<![\w/#.$])\+?\d[\d ()-]{8,}\d(?![\w%])')
 def scan(label, text):
     hits = []
     tl = text.lower()
-    hits += [('email', x) for x in EMAIL.findall(text)]
+    hits += [('email', x) for x in EMAIL.findall(text) if not x.startswith('chart.js@')]  # CDN version string, not an email
     hits += [('phone?', x) for x in PHONE.findall(re.sub(r'<script>.*?</script>', '', text, flags=re.S)) if len(re.sub(r'\D', '', x)) >= 10 and not re.search(r'\d{4}-\d\d-\d\d', x)]
     hits += [('ghl id', x) for x in ids if x and x in text]
     hits += [('full name', n) for n in full if re.search(r'(?<![a-z])' + re.escape(n) + r'(?![a-z])', tl)]

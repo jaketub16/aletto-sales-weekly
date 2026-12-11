@@ -16,7 +16,7 @@ from zoneinfo import ZoneInfo
 
 NY = ZoneInfo('America/New_York')
 SITE = '/workspace/sales-site/'
-FRESH = SITE + 'weekly-concise-1204/fresh/'
+FRESH = SITE + 'weekly-concise-1211/fresh/'
 INTEL = '/workspace/portal-dashboard/blobs/salesintel.json'
 USER = {'58oGaB6I6sespnbTMRbw': 'Rian', 'NUIjMIXZ69snGtfoCSFb': 'Saloumeh', '1NB5JjUzFbrr1QMeaQkV': 'Jabron', 'IWDnWxHYwrhcmHBOUbPh': 'Jake'}
 REPS = ['Rian', 'Saloumeh', 'Jabron']          # current sales reps (Jake = the only closer, kept off rep rows)
