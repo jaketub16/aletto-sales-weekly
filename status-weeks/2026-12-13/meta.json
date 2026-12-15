@@ -1,0 +1,107 @@
+{
+ "date": "2026-12-13",
+ "title_date": "Mon 7 – Sun 13 Dec 2026",
+ "week_label": "Mon 7 – Sun 13 Dec 2026",
+ "prior_label": "Mon 30 Nov – Sun 6 Dec",
+ "prior_short": "30 Nov–6 Dec",
+ "this_short": "7–13 Dec",
+ "cash": {
+  "this": 35000,
+  "prior": 0
+ },
+ "title_notes": "Mon 7 Dec to Sun 13 Dec, New York days, against Mon 30 Nov to Sun 6 Dec.",
+ "cash_kpi_label": "Net-new cash · incl. partial",
+ "cash_flag_t": "Cash: $35,000 net-new",
+ "cash_flag_p": "Two new clients at $15,000 each, plus a $5,000 partial (second half of a November deal). Repeat clients not counted. Last week $0.",
+ "verdict_notes": [
+  "11 Strats held, down from 12.",
+  "Real show rate 46%, down from 48%; about half of the Strats on the calendar still do not happen.",
+  "Dials 899 against 1,085.",
+  "Net-new cash $35,000 against $0."
+ ],
+ "cash_notes": [
+  "Three net-new payments this week: two new clients at $15,000 each and one $5,000 partial.",
+  "Last week had no net-new cash; one repeat-client payment is not counted."
+ ],
+ "verdict_h": "11 Strats held and a 46% real show rate, down from 48%",
+ "verdict_sub": "Dials were down and 1 fewer Strat was held than last week. About half the Strats on the calendar still don't happen, and only 1 of 7 Scopes was booked inside 24–48 h. Cash: $35,000 net-new from two new clients and one partial.",
+ "funnel_h": "11 held, 7 qualified, 3 Scopes held, 0 Alignments held",
+ "funnel_sub": "Last week it was 12, 9, 6 and 2. Steps are counted in the week they happen.",
+ "funnel_bullets": [
+  "28 Strats booked, 4 invalid, 11 held of 24 that should have met.",
+  "7 of 11 held Strats qualified; 7 booked a Scope on the call.",
+  "Scopes: 3 of 7 due were held. Alignments: 0 of 7.",
+  "Net-new cash: $35,000, incl. a $5,000 partial (last week $0)."
+ ],
+ "show_h": "Real show rate 46%, raw 39%",
+ "show_sub": "11 of the 24 Strats that should have met did. Last week 12 of 25: 48% real, 40% raw.",
+ "dials_h": "899 dials and 65 connects; Rian and Saloumeh under the weekly floor",
+ "dials_sub": "Last week 1,085 dials and 94 connects. Both weeks come from the same full call log.",
+ "dials_bullets": [
+  "Rian: 115 dials against a floor of 150 (last week 208); 8 connects (last week 20).",
+  "Saloumeh: 100 dials against a floor of 150 (last week 128); 14 connects (last week 7).",
+  "Jabron: 684 dials against a floor of 500 (last week 749); 43 connects (last week 67)."
+ ],
+ "conf_h": "21 of 24 Strats got a confirmation call; 2 were confirmed",
+ "conf_sub": "71 confirmation calls were made (last week 69). Confirmed is a floor: 3 Strats have no pre-call record.",
+ "conf_bullets": [
+  "71 calls for 24 Strats: about 3.0 calls each (last week 2.8).",
+  "3 Strats never got a call before the meeting (last week 4).",
+  "Confirmed before the call: 2 of 24 (8%), last week 10 of 25 (40%).",
+  "By rep, Rian made 56 confirmation calls and Saloumeh 15."
+ ],
+ "gap_h": "1 of 7 Scopes booked inside the 24–48 h window",
+ "gap_sub": "Standard: book the Scope 24–48 h after the Strat. Last week 0 of 7.",
+ "gap_bullets": [
+  "Median wait from Strat to Scope: 144 h this week (last week 169 h).",
+  "4 of 11 held Strats had no Scope booked on the call (last week 5 of 12).",
+  "0 Scopes were booked under 24 h out and 6 over 48 h out."
+ ],
+ "held_h": "3 Scopes held and 0 Alignments held",
+ "held_sub": "Last week 6 Scopes and 2 Alignments.",
+ "held_bullets": [
+  "Scopes: 3 held, 0 no-show, 2 cancelled of 7 due (last week 6 of 11).",
+  "Alignments: 0 held, 2 no-show, 4 cancelled of 7 due (last week 2 of 7).",
+  "Scopes booked: 7. Alignments booked: 5."
+ ],
+ "cash_h": "$35,000 net-new cash; last week $0",
+ "cash_sub": "Counted by paid date, net-new clients only. Repeat clients are not counted.",
+ "cash_bullets": [
+  "Wed 9 Dec: $15,000 from a new client (payment link). Fri 11 Dec: $15,000 from a second new client (invoice).",
+  "Mon 7 Dec: $5,000, the second half of a deal whose first half was paid in November. Labelled partial and counted in December.",
+  "One repeat-client payment ($2,000, Mon 7 Dec) is not counted.",
+  "Last week ($0): one repeat-client payment, not counted."
+ ],
+ "reps_h": "Each rep, this week against last",
+ "gaps_h": "Dials and confirmations are floors; everything else is a straight recount",
+ "gaps": [
+  [
+   "Dial counts changed method",
+   "Dials come from the full GHL call log for both weeks, so they compare with each other. They are higher than the Friday decks, which used a per-conversation pull and counted fewer calls. Do not compare with older decks. 124 of this week's dials and 186 of last week's are dialer-workflow calls by Jabron."
+  ],
+  [
+   "Confirmed is a floor",
+   "The confirmed flag comes from the scorecard's pre-call record. 3 Strats this week and 3 last week have no record and are not counted as confirmed. Confirmation calls are counted as any dial to the lead between booking and the meeting."
+  ],
+  [
+   "Fathom adjustments",
+   "1 Strat(s) this week and 3 last week count as held because Fathom has a recording although GHL says invalid or no outcome. GHL-only showed: 10 this week, 9 last week. 0 Strat(s) marked no-show or cancelled in GHL also have a Fathom recording; left as GHL says."
+  ],
+  [
+   "No outcome logged",
+   "0 Strat(s), 2 Scope(s) and 1 Alignment(s) this week had no outcome in GHL and no Fathom recording; they count as due, not held, and Strats with no outcome stay out of the real rate. Anything logged after Tue 15 Dec 2026, 05:34 Madrid is not included."
+  ],
+  [
+   "Qualified",
+   "Qualified = a Scope booked on the Strat, or the GHL SQL field = Yes; the \"qualified\" tag is used only when the field is blank (the scorecard rule). Show rates never use tags."
+  ],
+  [
+   "Cash",
+   "Net-new client payments by paid date, checked against GHL payments, the paid ledger and Gmail receipts. All three of this week's net-new payments show as succeeded in GHL payments; Gmail has one Stripe payout of $14,587.04 (Mon 14 Dec) and the Wise receipt for the $5,000 partial; the second $15,000 payout notice was not in Gmail at pull time. Low-ticket funnel orders (under $100) and repeat clients are excluded."
+  ],
+  [
+   "Weeks",
+   "Weeks are Mon–Sun, New York days. The previous status deck (/2026-12-07/) was labelled Mon 1 – Sun 7 Dec but counted Tue 1 – Mon 7 Dec, so its numbers will not match last week here; the $5,000 partial on Mon 7 Dec appears in both. Last week is recounted from today's read."
+  ]
+ ]
+}

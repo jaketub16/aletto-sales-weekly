@@ -63,7 +63,7 @@ def build(wdir):
 <p class="sub" style="max-width:900px">Calls, confirmations, show rates (raw and real), Strats, qualified, Scopes, Alignments and cash, compared with {E(PW)}. Numbers only: no prospect or company names on this page.</p>
 <div><span class="chip">← → or swipe to move</span><span class="chip">N for speaker notes</span><span class="chip">Hover any chart for exact numbers</span><span class="chip"><a href="../archive/" style="color:inherit">Past decks →</a></span></div></div>
 <div class="src">{SRC} Built {D['meta']['built']} Madrid, read-only.</div>
-{notes('Mon 1 Dec to Sun 7 Dec, New York days, against Mon 24 Nov to Sun 30 Nov.', 'Every number was recounted by a second, independent script before publishing. Partial numbers are labelled on the slide and on the last slide.')}</section>''')
+{notes(meta['title_notes'], 'Every number was recounted by a second, independent script before publishing. Partial numbers are labelled on the slide and on the last slide.')}</section>''')
 
     # 2 week in numbers
     k = ''.join([
@@ -73,18 +73,18 @@ def build(wdir):
         kpi('Scopes booked', T['scope_booked'], delta(T['scope_booked'], P['scope_booked'])),
         kpi('Scopes held', T['scope']['held'], delta(T['scope']['held'], P['scope']['held'])),
         kpi('Alignments held', T['align']['held'], delta(T['align']['held'], P['align']['held'])),
-        kpi('Cash collected · partial', M(cashT), delta(cashT, cashP, fmt=M), 'color:var(--grn)' if cashT else ''),
+        kpi(meta['cash_kpi_label'], M(cashT), delta(cashT, cashP, fmt=M), 'color:var(--grn)' if cashT else ''),
         kpi('Dials', f'{TD:,}', delta(TD, PD, fmt=lambda v: f'{v:,}')),
     ])
     inwin_n = T['scope_in_window']; nsc = len(T['scope_gaps_h'])
     fl = ''.join(f'<div class="glass card flag {c}"><b>{t}</b><p>{p}</p></div>' for c, t, p in [
         ('a', f"Show rate {ST['real']}% real, {ST['raw']}% raw", f"{ST['showed']} of {ST['den']} Strats that should have met did. Last week {SP['real']}% real, {SP['raw']}% raw."),
         ('r', f"{inwin_n} of {nsc} Scopes booked inside 24–48 h", f"The standard is 24–48 h after the Strat. Last week {P['scope_in_window']} of {len(P['scope_gaps_h'])}."),
-        ('a', f"Cash: {M(cashT)}, partial", f"An instalment of one deal; its first half landed in November. Repeat clients not counted. Last week {M(cashP)}."),
+        ('g' if cashT else 'a', meta['cash_flag_t'], meta['cash_flag_p']),
     ])
     slides.append(slide('The week', 'The week in one slide', meta['verdict_h'], meta['verdict_sub'],
         f'<div class="col fill" style="justify-content:center;gap:18px"><div class="grid g4 big4">{k}</div><div class="grid g3">{fl}</div></div>', SRC + ' ' + DEFS,
-        [f"{ST['showed']} Strats held, up from {SP['showed']}.", f"Real show rate {ST['real']}%, up {ST['real'] - SP['real']} points; still about half of the Strats on the calendar do not happen.", f"Dials {TD:,} against {PD:,}."]))
+        meta['verdict_notes']))
 
     # 3 funnel
     steps = [('Strats booked', ST['booked'], SP['booked'], f"{ST['invalid']} invalid (last week {SP['invalid']})"), ('Strats held', ST['showed'], SP['showed'], f"{ST['real']}% real show rate (last week {SP['real']}%)"),
@@ -161,7 +161,7 @@ def build(wdir):
     slides.append(slide('Cash', 'The number · cash collected', meta['cash_h'], meta['cash_sub'],
         f'''<div class="grid g2 fill" style="grid-template-columns:1.1fr 1fr">{chart('cCash', 'Net-new client cash by paid date')}<div class="glass card">{bl(meta['cash_bullets'])}</div></div>''',
         'Source: GHL payments and invoices (read-only), the paid ledger and Gmail payment receipts, by paid date in New York time. Net-new client payments only. Partial payments count in the month paid. Repeat clients and low-ticket funnel orders are excluded.',
-        ['One net-new payment in the two weeks: the second half of a deal whose first half landed in November.', 'One repeat-client payment (not counted) landed the same day.']))
+        meta['cash_notes']))
 
     # 10 per rep
     c = lambda txt, prev='': f'<td>{txt}<span class="hint" style="color:var(--mut)"> {prev}</span></td>'
