@@ -17,7 +17,7 @@ ap.add_argument('--skip-concise', action='store_true', help='only for debugging;
 a = ap.parse_args()
 HERE = os.path.dirname(os.path.abspath(__file__))
 A_, B_ = map(date.fromisoformat, a.this); PA, PB = map(date.fromisoformat, a.prior)
-FR = '/workspace/sales-site/weekly-concise-1211/fresh/'
+FR = '/workspace/sales-site/weekly-concise-1218/fresh/'
 NY = ZoneInfo('America/New_York')
 ts = lambda s: datetime.fromisoformat(s.replace('Z', '+00:00')).astimezone(NY)
 pc = lambda n, d: round(100 * n / d) if d else None
@@ -42,7 +42,7 @@ def shown(name, s):
 
 # ---------- 1. the source build's own independent recount ----------
 if not a.skip_concise:
-    r = subprocess.run([sys.executable, 'verify_concise.py'], cwd='/workspace/sales-site/weekly-concise-1211', capture_output=True, text=True)
+    r = subprocess.run([sys.executable, 'verify_concise.py'], cwd='/workspace/sales-site/weekly-concise-1218', capture_output=True, text=True)
     m = re.search(r'checks passed: (\d+)\s+mismatches: (\d+)', r.stdout)
     print('verify_concise.py:', m.group(0) if m else r.stdout[-400:])
     if r.returncode != 0 or not m or m.group(2) != '0': bad.append(('verify_concise.py', 'exit', r.returncode, (m.group(0) if m else 'no summary')))
@@ -54,7 +54,7 @@ ev = lambda k: json.load(open(FR + f'cal_{k}.json'))['events']
 S1 = {}
 for k in ('main', 'sdr', 'bot', 'extended'):
     for e in ev(k): S1[e['id']] = e
-fa = open('/workspace/scorecard/data/2026-12-11-wk/fathom.json').read()
+fa = open('/workspace/scorecard/data/2026-12-18-wk/fathom.json').read()
 fath = {(re.search(r'Strategy Call \| (\d{4}-\d\d-\d\d)', l).group(1), l.split(' x Aletto')[0].replace('📈', '').lstrip('- ').strip()) for l in fa.splitlines() if 'Strategy Call' in l and ' x Aletto' in l}
 SCOPE, ALIGN = ev('scope'), ev('alignment')
 
@@ -172,7 +172,7 @@ lit = [
     ('netnew headline', f"{D['netnew']['pct']}% of net-new connects booked ({D['netnew']['booked']} of {D['netnew']['connects']}) vs {D['netnew']['target']}%"),
     ('sets headline', f"Reps booked {sets_t} sets vs a 36 target (12 each): Rian {T['sets']['Rian']}, Jabron {T['sets']['Jabron']}, Saloumeh {T['sets']['Saloumeh']}"),
     ('reps headline', f"Rian took {T['rep']['Rian'][2]} of {T['booked']} Strats and showed {pc(*T['rep']['Rian'][:2])}%"),
-    ('cook headline', f"Cook & clean fell to {D['cook']['this']['_team']['pct']}% (from {D['cook']['prior']['_team']['pct']}%)"),
+    ('cook headline', f"Cook & clean {'rose' if D['cook']['this']['_team']['pct'] >= D['cook']['prior']['_team']['pct'] else 'fell'} to {D['cook']['this']['_team']['pct']}% (from {D['cook']['prior']['_team']['pct']}%)"),
     ('cook fathom', f"{D['cook']['this']['_team']['no_rec']} calls with no Fathom recording (from {D['cook']['prior']['_team']['no_rec']})"),
     ('cook bamfam', f"{D['cook']['this']['_team']['no_bamfam']} with no BAMFAM (from {D['cook']['prior']['_team']['no_bamfam']})"),
     ('pipe total', f"{M(D['pipe_tot'][1])} in {D['pipe_tot'][0]} deals"), ('pipe prior', f"{M(D['pipe_tot_prior'][1])} in {D['pipe_tot_prior'][0]}"),

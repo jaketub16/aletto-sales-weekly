@@ -107,7 +107,7 @@ def build(wdir):
 <div class="glass card col fill"><div class="lbl">Net new cash by week (paid date)</div><div class="chart"><canvas id="cCashW"></canvas></div></div></div>
 <div class="glass card">{bl(S['cash_bullets'])}</div></div>'''
     slides.append(slide('Cash', 'The number · cash and closes', S['cash_h'], S['cash_sub'], body,
-                        'Source: paid ledger (GHL payments and invoices, read-only). The December bar counts the same $55,000 invoiced, if it pays in December. A deal = one net-new paying client.',
+                        'Source: paid ledger (GHL payments and invoices, read-only). The December bar counts the same ' + M(Nn['open_invoices_total']) + ' invoiced, if it pays in December. A deal = one net-new paying client.',
                         ['If the 3 invoices pay, we are at $86,897, 27% of the goal.', 'One invoice says the money lands the first week of January, so it may slip.']))
 
     # 4 funnel
@@ -238,7 +238,7 @@ def build(wdir):
           + f'<tr><td><b>Likely + possible</b></td><td>{dc["n_likely"] + dc["n_possible"]}</td><td><b>{M(dc["likely"] + dc["possible"])}</b> of $160,000</td></tr></table>')
     body = f'''<div class="grid g2 fill" style="grid-template-columns:1.15fr 1fr">{chart('cPipe', 'Open pipeline value by stage (unweighted)', {})}<div class="col" style="gap:12px"><div class="glass card">{dt}</div><div class="glass card fill" style="padding:10px 18px">{bl(S['pipe_bullets'])}</div></div></div>'''
     slides.append(slide('Pipeline', 'Pipeline · what can close in December', S['pipe_h'], S['pipe_sub'], body,
-                        'Source: GHL Sales Pipeline open deals (read-only, today vs the 27 Nov read), GHL invoices, deal notes and Fathom summaries. Amounts only; names stay in the private portal.',
+                        'Source: GHL Sales Pipeline open deals (read-only, today vs last Friday\'s read), GHL invoices, deal notes and Fathom summaries. Amounts only; names stay in the private portal.',
                         ['Cash only counts when it is paid, so Likely means invoiced and unpaid.']))
 
     # 15 moves

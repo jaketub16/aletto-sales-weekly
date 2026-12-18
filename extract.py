@@ -16,7 +16,7 @@ from zoneinfo import ZoneInfo
 
 NY = ZoneInfo('America/New_York')
 SITE = '/workspace/sales-site/'
-FRESH = SITE + 'weekly-concise-1211/fresh/'
+FRESH = SITE + 'weekly-concise-1218/fresh/'
 INTEL = '/workspace/portal-dashboard/blobs/salesintel.json'
 USER = {'58oGaB6I6sespnbTMRbw': 'Rian', 'NUIjMIXZ69snGtfoCSFb': 'Saloumeh', '1NB5JjUzFbrr1QMeaQkV': 'Jabron', 'IWDnWxHYwrhcmHBOUbPh': 'Jake'}
 REPS = ['Rian', 'Saloumeh', 'Jabron']          # current sales reps (Jake = the only closer, kept off rep rows)
@@ -105,6 +105,14 @@ def main():
     # weekly cash history (net-new paid by paid date, NY) from the scorecard trend rows
     D['cash_weeks'] = [[w['label'], (w.get('closed_net_new') or {}).get('value', 0)] for w in R['trends']['weeks'][-4:]]
     D['cash_weeks'][-1][1] = g['week_closed']
+    # 18 Dec: trend rows carry no cash for older weeks, so read every bar from the paid ledger (net-new, by paid date)
+    import sys as _sys; _sys.path.insert(0, SITE); import paid_ledger as _PL
+    for _w in D['cash_weeks']:
+        _lab = _w[0]; _a, _b = _lab.split('\u2013')
+        _y = B.year
+        _da = datetime.strptime(f'{_a.strip()} {_y}', '%d %b %Y').date(); _db = datetime.strptime(f'{_b.strip()} {_y}', '%d %b %Y').date()
+        _w[1] = round(_PL.summary(_da, _db)['net_new']['value'])
+    D['number']['prior_week_closed'] = round(_PL.summary(PA, PB)['net_new']['value'])
     # 3 funnel (this = verified concise; prior = restated from today's calendar pull)
     s = C['show']; ps = P['status']
     p_show = ps.get('showed', 0); p_den = p_show + ps.get('noshow', 0) + ps.get('cancelled', 0)
@@ -116,7 +124,7 @@ def main():
         'prior': dict(booked=P['booked'], showed=p_show, noshow=ps.get('noshow', 0), cancelled=ps.get('cancelled', 0), invalid=ps.get('invalid', 0), den=p_den, rate=pc(p_show, p_den),
                       scope_on_strat=RP['thruput']['Team']['booked'], scope_due=P['scope']['due'], scope_held=P['scope']['held'], scope_noshow=P['scope']['noshow'], scope_cancelled=P['scope']['cancelled'],
                       align_due=P['align']['due'], align_held=P['align']['held'], align_noshow=P['align']['noshow'], align_cancelled=P['align']['cancelled'], align_booked=P['align']['booked'],
-                      closes=0, cash=0),
+                      closes=sum(1 for e in json.load(open(SITE + 'curated/paid_net_new.json'))['entries'] if e['kind'] == 'net_new' and PA <= date.fromisoformat(e['paid']) <= PB and 'partial' not in e.get('company', '').lower()), cash=D['number']['prior_week_closed']),
         'prior_published_show': s['prev_published_n'], 'scope_target': 80}
     D['show_trend'] = [[w['label'], pc(*w['show']), w['show'][0], w['show'][1]] for w in R['trends']['weeks'][-8:]]
     D['show_trend'][-2] = [D['show_trend'][-2][0], D['funnel']['prior']['rate'], p_show, p_den]          # restated last week
