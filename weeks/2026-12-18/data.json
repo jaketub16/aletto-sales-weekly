@@ -11,7 +11,7 @@
   ],
   "ghl_pulled": "Fri 18 Dec 2026, 08:54",
   "calls_pulled": "Fri 18 Dec 2026, 08:54",
-  "built": "Fri 18 Dec 2026, 09:19"
+  "built": "Fri 18 Dec 2026, 09:27"
  },
  "number": {
   "goal": 320000,
@@ -489,7 +489,7 @@
     "pct": 23
    }
   },
-  "generated": "2026-12-18T07:23+00:00",
+  "generated": "2026-12-18T08:20+00:00",
   "rec_held": 9,
   "rec_recorded": 5
  },
