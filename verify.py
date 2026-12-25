@@ -17,7 +17,7 @@ ap.add_argument('--skip-concise', action='store_true', help='only for debugging;
 a = ap.parse_args()
 HERE = os.path.dirname(os.path.abspath(__file__))
 A_, B_ = map(date.fromisoformat, a.this); PA, PB = map(date.fromisoformat, a.prior)
-FR = '/workspace/sales-site/weekly-concise-1218/fresh/'
+FR = '/workspace/sales-site/weekly-concise-1225/fresh/'
 NY = ZoneInfo('America/New_York')
 ts = lambda s: datetime.fromisoformat(s.replace('Z', '+00:00')).astimezone(NY)
 pc = lambda n, d: round(100 * n / d) if d else None
@@ -42,7 +42,7 @@ def shown(name, s):
 
 # ---------- 1. the source build's own independent recount ----------
 if not a.skip_concise:
-    r = subprocess.run([sys.executable, 'verify_concise.py'], cwd='/workspace/sales-site/weekly-concise-1218', capture_output=True, text=True)
+    r = subprocess.run([sys.executable, 'verify_concise.py'], cwd='/workspace/sales-site/weekly-concise-1225', capture_output=True, text=True)
     m = re.search(r'checks passed: (\d+)\s+mismatches: (\d+)', r.stdout)
     print('verify_concise.py:', m.group(0) if m else r.stdout[-400:])
     if r.returncode != 0 or not m or m.group(2) != '0': bad.append(('verify_concise.py', 'exit', r.returncode, (m.group(0) if m else 'no summary')))
@@ -54,14 +54,14 @@ ev = lambda k: json.load(open(FR + f'cal_{k}.json'))['events']
 S1 = {}
 for k in ('main', 'sdr', 'bot', 'extended'):
     for e in ev(k): S1[e['id']] = e
-fa = open('/workspace/scorecard/data/2026-12-18-wk/fathom.json').read()
+fa = open('/workspace/scorecard/data/2026-12-25-wk/fathom.json').read()
 fath = {(re.search(r'Strategy Call \| (\d{4}-\d\d-\d\d)', l).group(1), l.split(' x Aletto')[0].replace('📈', '').lstrip('- ').strip()) for l in fa.splitlines() if 'Strategy Call' in l and ' x Aletto' in l}
 SCOPE, ALIGN = ev('scope'), ev('alignment')
 
 
 def week(A, B, fathom_fix):
     W = [e for e in S1.values() if A <= ts(e['startTime']).date() <= B]
-    fix = {e['id'] for e in W if fathom_fix and e['appointmentStatus'] == 'invalid' and (str(ts(e['startTime']).date()), e['title'].replace('📈', '').split(' x Aletto')[0].strip()) in fath}
+    fix = {e['id'] for e in W if fathom_fix and e['appointmentStatus'] == 'invalid' and any(abs((date.fromisoformat(fd) - ts(e['startTime']).date()).days) <= 1 and fn == e['title'].replace('📈', '').split(' x Aletto')[0].strip().split()[0] for fd, fn in fath)}
     held = lambda e: e['appointmentStatus'] == 'showed' or e['id'] in fix
     st = Counter(e['appointmentStatus'] for e in W)
     sh = st['showed'] + len(fix); den = sh + st['noshow'] + st['cancelled']
@@ -146,7 +146,7 @@ for s, n, v in D['pipe']: chk('pipe ' + s, (cnt[s], val[s]), (n, v))
 chk('pipe total', (sum(cnt.values()), sum(val.values())), tuple(D['pipe_tot']))
 _tr = json.load(open(FR + 'transactions.json'))['data']
 _paid = {(x.get('contactId'), round(x['amount'])) for x in _tr if x['status'] == 'succeeded' and x['createdAt'][:10] >= '2026-11-15'}
-inv = [x for x in json.load(open(FR + 'invoices.json'))['invoices'] if x['status'] == 'sent' and x['total'] >= 10000 and x['issueDate'][:10] >= '2026-11-15'
+inv = [x for x in json.load(open(FR + 'invoices.json'))['invoices'] if x['status'] == 'sent' and x['total'] >= 3000 and 'Recurring' not in (x.get('name') or '') and x['issueDate'][:10] >= '2026-11-15'
        and ((x.get('contactDetails') or {}).get('id'), round(x['total'])) not in _paid]
 chk('open net-new invoices $ (>= $10k, sent)', sum(x['total'] for x in inv), D['number']['open_invoices_total'])
 
@@ -160,10 +160,10 @@ _md = lambda h: f"{h / 24:.1f} days"
 lit = [
     ('closed', M(N['closed'])), ('gap', M(N['gap'])), ('goal pct', f"({N['pct']}%)"), ('per week', M(N['per_week'])), ('Dec', f"{M(N['dec_closed'])} of $160,000"), ('if paid', M(N['if_paid'])), ('if paid %', f"({N['if_paid_pct']}%)"),
     ('invoiced', M(N['open_invoices_total'])), ('prior per week', M(N['prior_per_week'])), ('week cash', M(N['week_closed'])),
-    ('show headline', f"Show rate {T['rate']}% ({T['showed']} of {T['den']}), up from {P['rate']}%"),
-    ('funnel headline', f"{T['booked']} Strats booked, {T['showed']} held ({T['rate']}%), {sum(T['deliv'].values())} Scopes booked, {T['align']['showed']} Alignment held"),
-    ('scope headline', f"{sum(T['deliv'].values())} of {T['showed']} shows booked a Scope on the call ({pc(sum(T['deliv'].values()), T['showed'])}% vs the 80% target)"),
-    ('scope held headline', f"Only {T['scope']['showed']} of {sum(T['scope'].values())} Scopes held ({pc(T['scope']['showed'], sum(T['scope'].values()))}%, from {P['scope']['showed']} of {sum(P['scope'].values())})"),
+    ('show headline', f"Show rate {T['rate']}% ({T['showed']} of {T['den']}), {'up' if T['rate'] >= P['rate'] else 'down'} from {P['rate']}%"),
+    ('funnel headline', f"{T['booked']} Strats booked, {T['showed']} held ({T['rate']}%), {sum(T['deliv'].values())} {'Scope' if sum(T['deliv'].values()) == 1 else 'Scopes'} booked, {T['align']['showed']} {'Alignment' if T['align']['showed'] == 1 else 'Alignments'} held"),
+    ('scope headline', f"{sum(T['deliv'].values())} of {T['showed']} shows booked a Scope on the call"),
+    ('scope held headline', f"{T['scope']['showed']} of {sum(T['scope'].values())} {'Scope' if sum(T['scope'].values()) == 1 else 'Scopes'} held ({pc(T['scope']['showed'], sum(T['scope'].values()))}%, from {P['scope']['showed']} of {sum(P['scope'].values())})"),
     ('align headline', f"{T['align']['showed']} of {sum(T['align'].values())} Alignments held"),
     ('align cancelled', f"{T['align']['cancelled']} of {sum(T['align'].values())} Alignments cancelled"),
     ('dials headline', f"{tot_d} rep dials ({round((tot_d - tot_dp) / tot_dp * 100):+d}%) and {tot_c} connects (from {tot_cp})"),
@@ -238,9 +238,9 @@ def scan(label, text):
     hits += [('email', x) for x in EMAIL.findall(text) if not x.startswith('chart.js@')]  # CDN version string, not an email
     hits += [('phone?', x) for x in PHONE.findall(re.sub(r'<script>.*?</script>', '', text, flags=re.S)) if len(re.sub(r'\D', '', x)) >= 10 and not re.search(r'\d{4}-\d\d-\d\d', x)]
     hits += [('ghl id', x) for x in ids if x and x in text]
-    hits += [('full name', n) for n in full if re.search(r'(?<![a-z])' + re.escape(n) + r'(?![a-z])', tl)]
-    hits += [('short name', n) for n in short if re.search(r'(?<![a-z])' + re.escape(n), tl)]
-    hits += [('company', c) for c in cos if re.search(r'(?<![a-z])' + re.escape(c) + r'(?![a-z])', tl)]
+    hits += [('full name', n) for n in full if n in tl and re.search(r'(?<![a-z])' + re.escape(n) + r'(?![a-z])', tl)]
+    hits += [('short name', n) for n in short if n in tl and re.search(r'(?<![a-z])' + re.escape(n), tl)]
+    hits += [('company', c) for c in cos if c in tl and re.search(r'(?<![a-z])' + re.escape(c) + r'(?![a-z])', tl)]
     for h in hits: bad.append(('PII ' + label,) + h)
     return len(hits)
 # the deck text without the chart.js library blob

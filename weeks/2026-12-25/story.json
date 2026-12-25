@@ -1,0 +1,192 @@
+{
+ "date": "2026-12-25",
+ "title_date": "Fri 25 Dec 2026",
+ "week_label": "Fri 18 Dec – Thu 24 Dec 2026",
+ "prior_label": "Fri 11 Dec – Thu 17 Dec",
+ "verdict_h": "$32,047 collected (+114%), leaving $221,056 to go on the $320k goal with 7 days left",
+ "verdict_sub": "$98,944 of $320,000 closed since 1 Nov (31%), 7 days left: $221,056 needed in the final week. December MTD: $67,047 of $160,000 (6 payments, 2 partial). Blueprint pivot live 22 Dec: 1 Blueprint closed ($5,150, Jake on Alignment); 0 recorded DM-present Strats held.",
+ "verdict_flags": [
+  [
+   "g",
+   "$32,047 net-new cash in 3 payments",
+   "Up from $15,000 last week: $20,000 + $6,897 balance (partial) + $5,150 first AI Blueprint close. $23,742 in open invoices would lift us to $122,686 (38%)."
+  ],
+  [
+   "a",
+   "Blueprint KPIs: 0/0 DM-present Strats; 1 Align close",
+   "Primary KPIs post-22 Dec: Strat 1 Offer Rate (80–85% target) and Blueprint Close Rate (40–50%). Both recorded Strats were DM-absent; 2 Rian Strats unrecorded."
+  ],
+  [
+   "r",
+   "Show rate fell to 29% (4 of 14); sets 7 vs 36",
+   "Down from 38% last week (real show rate 31% ex 1 self-DQ cancel). Jabron set 7; Rian and Saloumeh set 0. 4 of 8 held calls missed Fathom."
+  ]
+ ],
+ "cash_h": "$32,047 net-new cash this week (+114%); $23,742 invoiced and unpaid would lift us to $122,686 (38%)",
+ "cash_sub": "Net new closed = money received from a new client, by paid date (New York). GHL paid status counts as verified. Repeat and upsell payments are excluded. Partial payments count in the week paid, labelled partial.",
+ "cash_bullets": [
+  "Paid this week: <b>$32,047</b> (3 payments: $20,000 + $6,897 balance partial on 19 Dec, plus $5,150 AI Blueprint on 21 Dec), up from $15,000. Since 1 Nov: <b>9 payments, $98,944</b>.",
+  "Needed now: <b>$221,056</b> in the final 7 days (last Friday it was $126,552 a week), about <b>12 more $20k-equivalent deals</b>.",
+  "<b>2 invoices, $23,742</b>, are out and unpaid. December: <b>$67,047 of $160,000</b> (6 payments, 2 partial). Partners/Ambassadors signed: <b>0 this week</b> (1 Dec MTD)."
+ ],
+ "funnel_h": "21 Strats booked, 4 held (29%), 1 Scope booked, 4 Alignments held, 2 new closes + 1 partial",
+ "funnel_sub": "Each step is this week (last week). Last week is restated from today's GHL read. Post-22 Dec, Blueprint one-call close on Strat 1 is the primary motion; Scopes are a DM-absent fallback only.",
+ "funnel_bullets": [
+  "Strats booked: <b>21</b> (22). Held: <b>4</b> (6): <b>6 invalid</b>, <b>1 not logged</b> (recorded in Fathom), <b>5 no-shows</b>, <b>5 cancels</b> (1 self-disqualified on $100/day ad budget).",
+  "Strat 1 Offer Rate: <b>0/0 DM-present</b> (80–85% target); Blueprint Close Rate: <b>0/0 on Strat 1</b> (40–50% target), <b>1 Blueprint closed on Alignment ($5,150)</b>.",
+  "Scopes (DM-absent fallback): <b>1 of 4</b> GHL shows booked a Scope on the call (0 of 1 due held). <b>4 of 5 Alignments held</b> (1 of 5 Alignments cancelled)."
+ ],
+ "show_h": "Show rate 29% (4 of 14), down from 38%: prospect-booked and rep-set Strats both showed 2 of 7",
+ "show_sub": "Raw show rate = showed ÷ (showed + no-show + cancelled), from GHL outcome (1 invalid with Fathom match counted held; pure GHL-only is 3 of 13 = 23%, real show rate 3 of 12 = 25% ex 1 self-DQ cancel).",
+ "show_bullets": [
+  "Rian <b>3 of 11 (27%)</b>, from 4 of 10. Saloumeh <b>1 of 3 (33%)</b>, from 2 of 4 (1 additional held Strat still marked confirmed in GHL).",
+  "Prospect-booked Strats showed <b>2 of 7</b>. Strats set by another rep showed <b>2 of 7</b>; self-set <b>0 of 0</b>.",
+  "<b>5</b> Strats were confirmed before the call, and <b>1 of 4</b> showed; unconfirmed Strats showed <b>3 of 10</b>. 1 cancel self-DQ'd on ad budget."
+ ],
+ "scope_h": "1 of 4 shows booked a Scope on the call (DM-absent fallback only post-22 Dec); median wait 20.8 days",
+ "scope_sub": "Under the 22 Dec Blueprint pivot, Scopes are NO LONGER a primary KPI — they serve only as a DM-absent fallback to get the decision maker onto Call 2.",
+ "scope_bullets": [
+  "Both recorded Strat 1s this week were <b>DM-absent</b> (Rian booked 1 Scope for Jan 11; Saloumeh booked 1 Scope for Jan 4 on an unlogged Strat).",
+  "Last week (restated): 3 of 6 shows booked a Scope, median wait <b>6.8 days</b>. Holiday week pushed the 1 GHL-counted Scope to <b>20.8 days</b> out.",
+  "Next week's standard: close qualified DM-present Strats on Blueprint via payment link (40–50% target); reserve Scopes strictly for DM-absent deals."
+ ],
+ "held_h": "0 of 1 Scope held (0%, from 3 of 8) and 4 of 5 Alignments held (1 of 5 Alignments cancelled)",
+ "held_sub": "Calls due this week by meeting date, by outcome in GHL. Held = showed. Alignments produced 1 Blueprint close ($5,150) and 2 Quoted deals.",
+ "held_bullets": [
+  "Only <b>1 Scope</b> was due this week (Jake) and it cancelled. <b>0 Scopes</b> were held (down from 3 last week).",
+  "<b>4 of 5 Alignments held</b> (up from 1 of 6 last week): Jake held 2 (1 closed Blueprint $5,150; 1 deferred to Jan 4) and Rian held 2 (both Quoted).",
+  "<b>7 Alignments</b> were booked this week (3 last week). <b>1 of 5 Alignments cancelled</b>."
+ ],
+ "dials_h": "521 rep dials (-12%) and 43 connects (from 54); all three reps missed their weekly floors during holiday week",
+ "dials_sub": "Outbound calls from the GHL dialer, Fri–Thu New York time (calls only). Connect = completed call 60 s+. Floors: SDR 500/wk (100/day), Strat takers 150/wk floor (30/day) / 250/wk target (50/day).",
+ "dials_bullets": [
+  "Jabron: <b>359 dials</b> (508), <b>30 connects</b> (43) — cleared 100+ dials on Mon (133) and Tue (100), dipped Thu Christmas Eve (4).",
+  "Saloumeh: <b>106 dials</b> (42, +152%), <b>7 connects</b> (6). Rian: <b>56 dials</b> (32, +75%), <b>6 connects</b> (3). Both still below the 150-dial floor.",
+  "Team connect rate: <b>8% (43 of 521)</b>, from 9% (54 of 590). 24h follow-up on no-answers/no-shows/cancels: <b>30%</b> (69 of 233 judged)."
+ ],
+ "stl_h": "48% of new leads got a call inside 5 minutes (from 63%), and 22% of net-new connects booked (6 of 27) vs 40% target",
+ "stl_sub": "Speed to lead = NY business minutes from contact created to first outbound dial (<5 min target). Net-new connect → book = Strat 1 booked within 24 h of a connect on a lead under 7 days old.",
+ "stl_bullets": [
+  "<b>72 of 149</b> judged leads got a call within 5 minutes (<b>58 late</b>, <b>19 never called</b>); <b>116</b> leads had no phone.",
+  "Net-new connect → book rose to <b>22% (6 of 27)</b> from 14% (5 of 37), still below the <b>40% target</b>.",
+  "Jabron drove all <b>6 net-new bookings</b> (6 of 22 connects, 27%). Rian (0 of 3) and Saloumeh (0 of 2) booked 0 from net-new connects."
+ ],
+ "sets_h": "Reps booked 7 sets vs a 36 target (12 each): Rian 0, Jabron 7, Saloumeh 0",
+ "sets_sub": "Valid Strat 1s booked in the week (by created date, NY). Apprentice set target = 12 sets/week each. Prospect link bookings added 7 more valid Strats.",
+ "sets_bullets": [
+  "Jabron booked <b>7 valid sets</b> (9 last week), <b>58%</b> of his 12-set target. 🔥 SDR calendar: <b>10 booked, 2 of 7 showed (29%)</b>.",
+  "Rian booked <b>0 sets</b> (0 last week) and Saloumeh booked <b>0 sets</b> (0 last week) — third straight week at zero for Strat takers.",
+  "Prospects self-booked <b>7 valid Strats</b> via link (down from 10). Jake booked <b>0</b>."
+ ],
+ "reps_h": "Rian took 14 of 21 Strats and showed 27%; Jake (Owner, separate) closed the first Blueprint ($5,150) on Alignment",
+ "reps_sub": "Current roster only (Rian, Saloumeh, Jabron; Jake shown separately as Owner). Post-22 Dec Blueprint Offer Rate (80–85%) and Close Rate (40–50%) added to every closer row.",
+ "cook_h": "Cook & clean fell to 26% (from 52%), with 2 calls with no Fathom recording (from 2) and 2 with no BAMFAM (from 4)",
+ "cook_sub": "Portal Cook & clean score = required GHL fields completed after held calls. Fathom accountability = 4 of 8 held Strats + Alignments recorded this week.",
+ "cook_bullets": [
+  "Fathom recorded only <b>4 of 8</b> held calls: Rian missed <b>2 Strat 1s</b> and <b>1 Alignment</b>; Jake missed <b>1 Alignment</b>.",
+  "Transcript objections (4 substantive calls, never GHL picklists): <b>Authority 3</b>, <b>Budget 2</b>, <b>Timing 2</b>, <b>Belief 1</b>, Need 0, Burned before 0.",
+  "Hard flags caught on recordings: <b>1 post-pivot weekly-meeting + DFY promise</b> (Rian, 24 Dec), <b>1 unauthorized discount</b> (Rian, 21 Dec), <b>1 volume promise</b> (Saloumeh, 18 Dec)."
+ ],
+ "wl_h": "Standouts: Saloumeh collected $26,897 and doubled dials; Rian missed 3 Fathom recordings and broke the post-pivot weekly-meeting rule",
+ "wl": {
+  "keep": [
+   [
+    "Saloumeh",
+    "Collected $26,897 in net-new cash ($20k + $6,897 balance) and grew dials +152% to 106. Keep pushing cash across the finish line and keep dial volume climbing."
+   ],
+   [
+    "Jake",
+    "Closed the first AI Blueprint ($5,150 paid 21 Dec) via payment link. Keep leading the one-call Blueprint close motion."
+   ],
+   [
+    "Jabron",
+    "Booked all 7 rep sets and lifted net-new connect-to-book to 27% (6 of 22). Keep the Mon/Tue 100+ dial pace."
+   ]
+  ],
+  "stop": [
+   [
+    "Rian",
+    "Promised optional weekly sit-downs and a dedicated 1-on-1 ad optimizer on a 24 Dec Blueprint pitch (automatic fail) and offered an unapproved discount on 21 Dec. Stop pitching DFY/weekly meetings."
+   ],
+   [
+    "Rian",
+    "3 of 5 held calls (2 Strats, 1 Alignment) had no Fathom recording, leaving Blueprint offer rate unverifiable. Stop running calls without Fathom on."
+   ],
+   [
+    "Saloumeh",
+    "Promised 15–30 booked calls/month on an 18 Dec Strat and left the outcome unlogged as confirmed in GHL. Stop volume guarantees and log outcomes same day."
+   ]
+  ],
+  "start": [
+   [
+    "Rian, Saloumeh",
+    "Offer Blueprint ($5k + $699/mo, DWY software, 0 weekly meetings) and ask for the card live on every DM-present Strat 1 (80–85% offer, 40–50% close)."
+   ],
+   [
+    "Rian, Saloumeh",
+    "Daily 30-dial minimum (150/wk floor) + dedicated set block — both had 0 sets again this week."
+   ],
+   [
+    "All three",
+    "Ask 'How did you find us?' on every Strat 1 (1 of 2 recorded this week) and enforce 24h follow-up (currently 30%)."
+   ]
+  ]
+ },
+ "pipe_h": "December could add $108,742 if every possible deal pays: $0 likely, $108,742 possible",
+ "pipe_sub": "Open deals in the Sales Pipeline by stage, unweighted (stage probabilities not confirmed), this Friday vs last Friday. December list reflects deals that can still pay before 31 Dec. No names on this public page.",
+ "pipe_bullets": [
+  "Open pipeline: <b>$1,855,440 in 94 deals</b> (last Friday $2,230,440 in 108). Quoted holds <b>9 deals ($150,000)</b>, including 2 Blueprint $5k quotes.",
+  "<b>9 of 13</b> Alignment Call Done deals have not moved in 20+ days ($240,000 sits in that stage).",
+  "Possible = <b>$108,742</b> ($23,742 already invoiced + $85,000 Quoted) on top of $67,047 paid in December. $20,000 is at risk (28 Dec Alignment) and $45,000 is pushed to January (long shot)."
+ ],
+ "recs_h": "6 moves for the final 7 days of December and the Blueprint rollout",
+ "recs": [
+  [
+   "Collect the $23,742 open invoices + Quoted pipe",
+   "Chase the 2 open invoices ($20k + $3,742.50) and 5 freshly Quoted deals ($85k) before 31 Dec to push December past $100k."
+  ],
+  [
+   "Enforce Blueprint script (0 weekly meetings)",
+   "Review Rian's 24 Dec Alignment (weekly sit-down + dedicated optimizer promise) and Saloumeh's 18 Dec volume promise before Monday's calls."
+  ],
+  [
+   "100% Fathom recording on every Strat & Alignment",
+   "4 of 8 held calls missed Fathom this week (3 Rian, 1 Jake). Unrecorded calls blind Strat 1 Offer Rate and Blueprint Close Rate."
+  ],
+  [
+   "Verify DM before Strat 1; close live on payment link",
+   "Both recorded Strats this week were DM-absent. Confirm DM attendance on the confirmation call so reps hit 80–85% offer and 40–50% close."
+  ],
+  [
+   "Restore Speed to Lead (<5 min) & 24h follow-up",
+   "Speed to lead dropped from 63% to 48% and 24h follow-up sat at 30% (164 missed). Reset coverage immediately post-holiday."
+  ],
+  [
+   "Daily set block + 30-dial floor for Strat takers",
+   "Rian (56 dials, 0 sets) and Saloumeh (106 dials, 0 sets) both missed the 150-dial floor and 12-set target."
+  ]
+ ],
+ "gaps_h": "5 things we can't see yet, and where they touch the numbers",
+ "gaps": [
+  [
+   "Unrecorded calls hide Blueprint KPIs",
+   "2 of 3 Rian Strat 1s and 2 of 4 Alignments had no Fathom recording, so DM presence and Blueprint offer/close rates could only be verified on 2 recorded Strats (both DM-absent)."
+  ],
+  [
+   "1 held Strat still blank in GHL",
+   "1 Saloumeh Strat 1 (18 Dec, recorded in Fathom) is still marked confirmed in GHL; 1 Saloumeh Strat 1 (22 Dec, 3-min DQ) was marked invalid in GHL and counted held by Fathom match."
+  ],
+  [
+   "Mid-week Blueprint pivot (22 Dec)",
+   "Fri 18–Mon 21 Dec calls ran under the prior Scope-first / Starter motion; the Version 2.0 Blueprint Handbook went live Tue 22 Dec. Next Friday is the first full post-pivot week."
+  ],
+  [
+   "Calls off the dialer & ad spend",
+   "Dials and connects come from the GHL dialer only (personal phones/WhatsApp excluded). Ad spend carried at $3,562 (Meta $1,566, LinkedIn $1,996)."
+  ],
+  [
+   "Partners & Ambassadors pipeline",
+   "0 new signed Partner/Ambassador agreements this week (1 signed in Dec MTD; 25 new Interested Referral Portal leads this week). Counts only on this public deck."
+  ]
+ ]
+}

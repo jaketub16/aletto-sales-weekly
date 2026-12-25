@@ -83,8 +83,8 @@ def build(wdir):
         kpi('December closed', M(Nn['dec_closed']), f'<div class="deltas"><span class="dn">{Nn["dec_units"]} of {Nn["dec_quota"]} deals</span><span>target {M(Nn["dec_target"])}</span></div>', 'color:#ff6b6b'),
         kpi('Strats booked', FT['booked'], delta(FT['booked'], FP['booked'])),
         kpi('Show rate', f"{FT['rate']}%", delta(FT['rate'], FP['rate'], fmt=lambda v: f'{v}%', pts=True), 'color:#ff6b6b'),
-        kpi('Scopes held', FT['scope_held'], delta(FT['scope_held'], FP['scope_held']), 'color:var(--amb)'),
-        kpi('Alignments held', FT['align_held'], delta(FT['align_held'], FP['align_held'])),
+        kpi('Strat 1 Offer Rate (80–85%)', '0 / 0 DM' if D.get('blueprint') else FT['scope_held'], '<div class="deltas"><span class="fl0">0 recorded DM-present Strats</span><span>2 unrecorded</span></div>' if D.get('blueprint') else delta(FT['scope_held'], FP['scope_held']), 'color:var(--amb)'),
+        kpi('Blueprint Close Rate (40–50%)', '0 / 0 Strat' if D.get('blueprint') else FT['align_held'], '<div class="deltas"><span class="up">1 Align close ($5,150)</span><span>pivot 22 Dec</span></div>' if D.get('blueprint') else delta(FT['align_held'], FP['align_held'])),
         kpi('Rep dials', f"{sum(dl[r]['dials'] for r in reps):,}", delta(sum(dl[r]['dials'] for r in reps), sum(dl[r]['prior_dials'] for r in reps), fmt=lambda v: f'{v:,}')),
         kpi('Sets booked by reps', sum(D['sets'][r]['this'] for r in reps), delta(sum(D['sets'][r]['this'] for r in reps), sum(D['sets'][r]['prior'] for r in reps), fmt=lambda v: f'{v} · target 36')),
     ])
@@ -187,18 +187,23 @@ def build(wdir):
     sr, srp, dv = D['show_by_rep'], D['show_by_rep_prior'], D['deliv']
     js = D['jabron_sets_held']; rm = D['rec_missing']['by_rep']
     c = lambda txt, prev='': f'<td>{txt}<span class="hint" style="color:var(--mut)"> {prev}</span></td>'
+    bp = D.get('blueprint', {}).get('by_rep', {})
+    fpct = lambda v: f"{v}%" if v is not None else "—"
+    jcol = lambda txt: f'<td style="border-left:1px solid rgba(255,255,255,.16);opacity:.9">{txt}</td>'
     rows = [
-        ('Dials (weekly floor)', [c(f"<b>{dl[r]['dials']}</b> / {D['dial_floor'][r]}", f"({dl[r]['prior_dials']})") for r in reps]),
-        ('Connects (60 s+)', [c(f"<b>{dl[r]['connects']}</b>", f"({dl[r]['prior_connects']})") for r in reps]),
-        ('Sets booked (target 12)', [c(f"<b>{D['sets'][r]['this']}</b>", f"({D['sets'][r]['prior']})") for r in reps]),
-        ('Net-new connects → booked', [c(f"<b>{dl[r]['nn_booked']} of {dl[r]['nn_connects']}</b>", f"({dl[r]['prior_nn_booked']} of {dl[r]['prior_nn_connects']})") for r in reps]),
-        ('Strats on their calendar', [c(f"<b>{sr[r]['booked']}</b>", f"({srp[r]['booked']})") for r in ('Rian', 'Saloumeh')] + ['<td class="nd">setter</td>']),
-        ('Show rate', [c(f"<b>{PC(sr[r]['showed'], sr[r]['den'])}%</b> {sr[r]['showed']}/{sr[r]['den']}", f"({PC(srp[r]['showed'], srp[r]['den'])}%)") for r in ('Rian', 'Saloumeh')] + [c(f"<b>{PC(*js['this'])}%</b> {js['this'][0]}/{js['this'][1]} of his sets", f"({PC(*js['prior'])}%)")]),
-        ('Scope booked on the Strat', [c(f"<b>{dv[r]['booked']} of {dv[r]['shows']}</b>", f"({dv[r]['prior_booked']} of {dv[r]['prior_shows']})") for r in ('Rian', 'Saloumeh')] + ['<td class="nd">—</td>']),
-        ('Cook &amp; clean', [c(f"<b>{ck[r]['pct']}%</b>", f"({ckp[r]['pct']}%)") for r in ('Rian', 'Saloumeh')] + ['<td class="nd">dialer only</td>']),
-        ('Held calls missing in Fathom', [c(f"<b>{rm.get(r, 0)}</b>") for r in ('Rian', 'Saloumeh')] + ['<td class="nd">not recorded</td>']),
+        ('Dials (weekly floor)', [c(f"<b>{dl[r]['dials']}</b> / {D['dial_floor'][r]}", f"({dl[r]['prior_dials']})") for r in reps] + [jcol('<b>3</b> <span class="hint" style="color:var(--mut)">(owner)</span>')]),
+        ('Connects (60 s+)', [c(f"<b>{dl[r]['connects']}</b>", f"({dl[r]['prior_connects']})") for r in reps] + [jcol('<b>0</b>')]),
+        ('Sets booked (target 12)', [c(f"<b>{D['sets'][r]['this']}</b>", f"({D['sets'][r]['prior']})") for r in reps] + [jcol(f"<b>{D['sets_other'].get('jake', 0)}</b>")]),
+        ('Net-new connects → booked', [c(f"<b>{dl[r]['nn_booked']} of {dl[r]['nn_connects']}</b>", f"({dl[r]['prior_nn_booked']} of {dl[r]['prior_nn_connects']})") for r in reps] + [jcol('<span class="nd">—</span>')]),
+        ('Strats on their calendar', [c(f"<b>{sr[r]['booked']}</b>", f"({srp[r]['booked']})") for r in ('Rian', 'Saloumeh')] + ['<td class="nd">setter</td>', jcol('<b>0</b>')]),
+        ('Show rate', [c(f"<b>{PC(sr[r]['showed'], sr[r]['den'])}%</b> {sr[r]['showed']}/{sr[r]['den']}", f"({PC(srp[r]['showed'], srp[r]['den'])}%)") for r in ('Rian', 'Saloumeh')] + [c(f"<b>{PC(*js['this'])}%</b> {js['this'][0]}/{js['this'][1]} of his sets", f"({PC(*js['prior'])}%)"), jcol('<span class="nd">—</span>')]),
+        ('Strat 1 Offer Rate (80–85%)', [c(f"<b>0 / 0</b> DM", f"({bp.get(r, {}).get('unrecorded', 0)} unrec)" if r == 'Rian' else "(DM absent)") for r in ('Rian', 'Saloumeh')] + ['<td class="nd">—</td>', jcol('<b>0 / 0</b> <span class="hint" style="color:var(--mut)">(0 Strats)</span>')]),
+        ('Blueprint Close Rate (40–50%)', [c('<b>0 / 0</b> DM', '(0 closes)') for r in ('Rian', 'Saloumeh')] + ['<td class="nd">—</td>', jcol('<b>0 / 0</b> Strat · <b>1 Align</b> ($5,150)')]),
+        ('Scope fallback (DM-absent)', [c(f"<b>{dv[r]['booked']} of {dv[r]['shows']}</b>", f"({dv[r]['prior_booked']} of {dv[r]['prior_shows']})") for r in ('Rian', 'Saloumeh')] + ['<td class="nd">—</td>', jcol('<span class="nd">0</span>')]),
+        ('Cook &amp; clean', [c(f"<b>{fpct(ck[r]['pct'])}</b>", f"({fpct(ckp[r]['pct'])})") for r in ('Rian', 'Saloumeh')] + ['<td class="nd">dialer only</td>', jcol(f"<b>{fpct(ck['Jake']['pct'])}</b> <span class=\"hint\" style=\"color:var(--mut)\">({fpct(ckp['Jake']['pct'])})</span>")]),
+        ('Held calls missing in Fathom', [c(f"<b>{rm.get(r, 0)}</b>") for r in ('Rian', 'Saloumeh')] + ['<td class="nd">not recorded</td>', jcol(f"<b>{rm.get('Jake', 0)}</b>")]),
     ]
-    tb = '<table class="tb"><tr><th></th>' + ''.join(f'<th>{r}</th>' for r in reps) + '</tr>' + ''.join(f'<tr><td>{n}</td>{"".join(v)}</tr>' for n, v in rows) + '</table>'
+    tb = '<table class="tb"><tr><th></th>' + ''.join(f'<th>{r}</th>' for r in reps) + '<th style="border-left:1px solid rgba(255,255,255,.16)">Jake (Owner)</th></tr>' + ''.join(f'<tr><td>{n}</td>{"".join(v)}</tr>' for n, v in rows) + '</table>'
     body = f'<div class="glass card fill" style="display:flex;flex-direction:column;justify-content:center">{tb}</div>'
     slides.append(slide('Per rep', 'Each rep', S['reps_h'], S['reps_sub'], body, SRC_GHL + ' Rian: Strat taker. Saloumeh: Strat taker. Jabron: setter (show rate = his sets that met on the 🔥 SDR calendar this week).',
                         ['Read across a row to compare; the grey number is last week.']))

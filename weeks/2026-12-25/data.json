@@ -1,0 +1,742 @@
+{
+ "meta": {
+  "date": "2026-12-25",
+  "this": [
+   "2026-12-18",
+   "2026-12-24"
+  ],
+  "prior": [
+   "2026-12-11",
+   "2026-12-17"
+  ],
+  "ghl_pulled": "Fri 25 Dec 2026, 08:55",
+  "calls_pulled": "Fri 25 Dec 2026, 08:55",
+  "built": "Fri 25 Dec 2026, 09:14"
+ },
+ "number": {
+  "goal": 320000,
+  "closed": 98944,
+  "deals": 9,
+  "gap": 221056,
+  "pct": 31,
+  "days_left": 7,
+  "per_week": 221056,
+  "units_needed": 12,
+  "units_per_week": 11.1,
+  "dec_closed": 67047,
+  "dec_target": 160000,
+  "dec_units": 6,
+  "dec_quota": 8,
+  "week_closed": 32047,
+  "prior_week_closed": 15000,
+  "last_paid": "Mon 21 Dec",
+  "open_invoices_n": 2,
+  "open_invoices_total": 23742.5,
+  "if_paid": 122686.5,
+  "if_paid_pct": 38,
+  "prior_gap": 253103,
+  "prior_per_week": 126552,
+  "prior_days_left": 14
+ },
+ "cash_weeks": [
+  [
+   "27 Nov–3 Dec",
+   0
+  ],
+  [
+   "4 Dec–10 Dec",
+   20000
+  ],
+  [
+   "11 Dec–17 Dec",
+   15000
+  ],
+  [
+   "18 Dec–24 Dec",
+   32047
+  ]
+ ],
+ "funnel": {
+  "this": {
+   "booked": 21,
+   "showed": 4,
+   "noshow": 5,
+   "cancelled": 5,
+   "invalid": 6,
+   "not_logged": 1,
+   "den": 14,
+   "rate": 29,
+   "scope_on_strat": 1,
+   "scope_due": 1,
+   "scope_held": 0,
+   "scope_noshow": 0,
+   "scope_cancelled": 1,
+   "align_due": 5,
+   "align_held": 4,
+   "align_noshow": 0,
+   "align_cancelled": 1,
+   "align_booked": 7,
+   "closes": 2,
+   "cash": 32047
+  },
+  "prior": {
+   "booked": 22,
+   "showed": 6,
+   "noshow": 7,
+   "cancelled": 3,
+   "invalid": 5,
+   "den": 16,
+   "rate": 38,
+   "scope_on_strat": 3,
+   "scope_due": 8,
+   "scope_held": 3,
+   "scope_noshow": 0,
+   "scope_cancelled": 3,
+   "align_due": 6,
+   "align_held": 1,
+   "align_noshow": 2,
+   "align_cancelled": 2,
+   "align_booked": 3,
+   "closes": 1,
+   "cash": 15000
+  },
+  "prior_published_show": [
+   6,
+   14
+  ],
+  "scope_target": 80
+ },
+ "show_trend": [
+  [
+   "30 Oct–5 Nov",
+   35,
+   6,
+   17
+  ],
+  [
+   "6 Nov–12 Nov",
+   45,
+   10,
+   22
+  ],
+  [
+   "13 Nov–19 Nov",
+   54,
+   15,
+   28
+  ],
+  [
+   "20 Nov–26 Nov",
+   65,
+   13,
+   20
+  ],
+  [
+   "27 Nov–3 Dec",
+   41,
+   9,
+   22
+  ],
+  [
+   "4 Dec–10 Dec",
+   40,
+   8,
+   20
+  ],
+  [
+   "11 Dec–17 Dec",
+   38,
+   6,
+   16
+  ],
+  [
+   "18 Dec–24 Dec",
+   29,
+   4,
+   14
+  ]
+ ],
+ "show_src": [
+  [
+   "Prospect booked (link)",
+   2,
+   7,
+   4,
+   8
+  ],
+  [
+   "Set by another rep",
+   2,
+   7,
+   1,
+   3
+  ],
+  [
+   "Self-set by the Strat taker",
+   0,
+   0,
+   1,
+   3
+  ]
+ ],
+ "show_conf": {
+  "conf": [
+   1,
+   4
+  ],
+  "notconf": [
+   3,
+   10
+  ],
+  "prior_conf": [
+   3,
+   5
+  ],
+  "prior_notconf": [
+   3,
+   9
+  ]
+ },
+ "show_by_rep": {
+  "Rian": {
+   "showed": 3,
+   "den": 11,
+   "noshow": 3,
+   "booked": 14
+  },
+  "Saloumeh": {
+   "showed": 1,
+   "den": 3,
+   "noshow": 2,
+   "booked": 7
+  }
+ },
+ "show_by_rep_prior": {
+  "Rian": {
+   "showed": 4,
+   "den": 12,
+   "noshow": 6,
+   "booked": 15
+  },
+  "Saloumeh": {
+   "showed": 2,
+   "den": 4,
+   "noshow": 1,
+   "booked": 7
+  }
+ },
+ "scope_gap": {
+  "this": [
+   [
+    "Under 24 h",
+    0
+   ],
+   [
+    "24–48 h",
+    0
+   ],
+   [
+    "2–5 days",
+    0
+   ],
+   [
+    "5–7 days",
+    0
+   ],
+   [
+    "Over 7 days",
+    1
+   ]
+  ],
+  "prior": [
+   [
+    "Under 24 h",
+    0
+   ],
+   [
+    "24–48 h",
+    0
+   ],
+   [
+    "2–5 days",
+    1
+   ],
+   [
+    "5–7 days",
+    1
+   ],
+   [
+    "Over 7 days",
+    1
+   ]
+  ],
+  "median_this": 499.2,
+  "median_prior": 163.0,
+  "n_this": 1,
+  "n_prior": 3
+ },
+ "dials": {
+  "Rian": {
+   "dials": 56,
+   "connects": 6,
+   "by_day": {
+    "2026-12-18": 8,
+    "2026-12-21": 14,
+    "2026-12-22": 2,
+    "2026-12-23": 32,
+    "2026-12-24": 0
+   },
+   "prior_dials": 32,
+   "prior_connects": 4,
+   "prior_dials_published": 32,
+   "nn_connects": 3,
+   "nn_booked": 0,
+   "prior_nn_connects": 3,
+   "prior_nn_booked": 0
+  },
+  "Saloumeh": {
+   "dials": 106,
+   "connects": 7,
+   "by_day": {
+    "2026-12-18": 13,
+    "2026-12-21": 48,
+    "2026-12-22": 23,
+    "2026-12-23": 18,
+    "2026-12-24": 2
+   },
+   "prior_dials": 44,
+   "prior_connects": 6,
+   "prior_dials_published": 42,
+   "nn_connects": 2,
+   "nn_booked": 0,
+   "prior_nn_connects": 3,
+   "prior_nn_booked": 0
+  },
+  "Jabron": {
+   "dials": 359,
+   "connects": 30,
+   "by_day": {
+    "2026-12-18": 8,
+    "2026-12-21": 133,
+    "2026-12-22": 100,
+    "2026-12-23": 82,
+    "2026-12-24": 4
+   },
+   "prior_dials": 514,
+   "prior_connects": 44,
+   "prior_dials_published": 508,
+   "nn_connects": 22,
+   "nn_booked": 6,
+   "prior_nn_connects": 31,
+   "prior_nn_booked": 5
+  }
+ },
+ "dial_floor": {
+  "Jabron": 500,
+  "Rian": 150,
+  "Saloumeh": 150
+ },
+ "netnew": {
+  "connects": 27,
+  "booked": 6,
+  "pct": 22,
+  "prior_connects": 37,
+  "prior_booked": 5,
+  "prior_pct": 14,
+  "target": 40
+ },
+ "stl": {
+  "within": 72,
+  "late": 58,
+  "never": 19,
+  "judged": 149,
+  "pct": 48,
+  "leads": 191,
+  "no_phone": 116,
+  "prior_within": 96,
+  "prior_late": 51,
+  "prior_never": 6,
+  "prior_judged": 153,
+  "prior_pct": 63
+ },
+ "sets": {
+  "Rian": {
+   "this": 0,
+   "prior": 0
+  },
+  "Saloumeh": {
+   "this": 0,
+   "prior": 0
+  },
+  "Jabron": {
+   "this": 7,
+   "prior": 9
+  }
+ },
+ "sets_target": 12,
+ "sets_other": {
+  "prospect": 7,
+  "jake": 0,
+  "prior_prospect": 8,
+  "prior_jake": 0
+ },
+ "deliv": {
+  "Rian": {
+   "shows": 3,
+   "booked": 1,
+   "prior_shows": 4,
+   "prior_booked": 1
+  },
+  "Saloumeh": {
+   "shows": 1,
+   "booked": 0,
+   "prior_shows": 2,
+   "prior_booked": 2
+  }
+ },
+ "jabron_sets_held": {
+  "this": [
+   2,
+   7
+  ],
+  "prior": [
+   1,
+   3
+  ]
+ },
+ "cook": {
+  "this": {
+   "Rian": {
+    "calls": 3,
+    "done": 10,
+    "items": 39,
+    "strats": 3,
+    "scopes": 0,
+    "no_bamfam": 2,
+    "no_rec": 2,
+    "pct": 26
+   },
+   "_team": {
+    "calls": 3,
+    "done": 10,
+    "items": 39,
+    "strats": 3,
+    "scopes": 0,
+    "no_bamfam": 2,
+    "no_rec": 2,
+    "pct": 26
+   },
+   "Saloumeh": {
+    "calls": 0,
+    "done": 0,
+    "items": 0,
+    "strats": 0,
+    "scopes": 0,
+    "no_bamfam": 0,
+    "no_rec": 0,
+    "pct": null
+   },
+   "Jake": {
+    "calls": 0,
+    "done": 0,
+    "items": 0,
+    "strats": 0,
+    "scopes": 0,
+    "no_bamfam": 0,
+    "no_rec": 0,
+    "pct": null
+   }
+  },
+  "prior": {
+   "Rian": {
+    "calls": 4,
+    "done": 21,
+    "items": 52,
+    "strats": 4,
+    "scopes": 0,
+    "no_bamfam": 2,
+    "no_rec": 2,
+    "pct": 40
+   },
+   "_team": {
+    "calls": 9,
+    "done": 67,
+    "items": 129,
+    "strats": 6,
+    "scopes": 3,
+    "no_bamfam": 4,
+    "no_rec": 2,
+    "pct": 52
+   },
+   "Jake": {
+    "calls": 3,
+    "done": 29,
+    "items": 51,
+    "strats": 0,
+    "scopes": 3,
+    "no_bamfam": 2,
+    "no_rec": 0,
+    "pct": 57
+   },
+   "Saloumeh": {
+    "calls": 2,
+    "done": 17,
+    "items": 26,
+    "strats": 2,
+    "scopes": 0,
+    "no_bamfam": 0,
+    "no_rec": 0,
+    "pct": 65
+   }
+  },
+  "generated": "2026-12-24T22:34+00:00",
+  "rec_held": 8,
+  "rec_recorded": 4
+ },
+ "pipe": [
+  [
+   "Unconfirmed Strat",
+   13,
+   260000.0
+  ],
+  [
+   "Strat",
+   2,
+   40000.0
+  ],
+  [
+   "Strat 1 Done",
+   22,
+   436000.0
+  ],
+  [
+   "Scope Booked",
+   8,
+   160000.0
+  ],
+  [
+   "Scope Done",
+   11,
+   216000.0
+  ],
+  [
+   "Alignment Call",
+   15,
+   320000.0
+  ],
+  [
+   "Alignment Call Done",
+   13,
+   260000.0
+  ],
+  [
+   "Quoted",
+   9,
+   150000.0
+  ],
+  [
+   "Signed",
+   1,
+   13440.0
+  ]
+ ],
+ "pipe_prior": [
+  [
+   "Unconfirmed Strat",
+   13,
+   260000
+  ],
+  [
+   "Strat",
+   4,
+   80000
+  ],
+  [
+   "Strat 1 Done",
+   34,
+   731000
+  ],
+  [
+   "Scope Booked",
+   9,
+   200000
+  ],
+  [
+   "Scope Done",
+   12,
+   236000
+  ],
+  [
+   "Alignment Call",
+   13,
+   295000
+  ],
+  [
+   "Alignment Call Done",
+   13,
+   260000
+  ],
+  [
+   "Quoted",
+   8,
+   135000
+  ],
+  [
+   "Signed",
+   2,
+   33440
+  ]
+ ],
+ "pipe_tot": [
+  94,
+  1855440.0
+ ],
+ "pipe_tot_prior": [
+  108,
+  2230440
+ ],
+ "dec": {
+  "likely": 0,
+  "possible": 108742.5,
+  "at_risk": 20000,
+  "long_shot": 45000,
+  "n_likely": 0,
+  "n_possible": 7,
+  "n_at_risk": 1,
+  "n_long": 3,
+  "by_stage": [
+   [
+    "Possible",
+    "Quoted",
+    20000,
+    1
+   ],
+   [
+    "Possible",
+    "Quoted",
+    3742.5,
+    1
+   ],
+   [
+    "Possible",
+    "Quoted",
+    20000,
+    1
+   ],
+   [
+    "Possible",
+    "Quoted",
+    20000,
+    1
+   ],
+   [
+    "Possible",
+    "Quoted",
+    5000,
+    1
+   ],
+   [
+    "Possible",
+    "Quoted",
+    20000,
+    1
+   ],
+   [
+    "Possible",
+    "Quoted",
+    20000,
+    1
+   ],
+   [
+    "At risk",
+    "Alignment Call Done",
+    20000,
+    1
+   ],
+   [
+    "Long shot",
+    "Quoted",
+    5000,
+    1
+   ],
+   [
+    "Long shot",
+    "Alignment Call Done",
+    20000,
+    1
+   ],
+   [
+    "Long shot",
+    "Quoted",
+    20000,
+    1
+   ]
+  ]
+ },
+ "rec_missing": {
+  "n": 4,
+  "by_rep": {
+   "Rian": 3,
+   "Jake": 1
+  },
+  "by_call": {
+   "Strat 1": 2,
+   "Alignment": 2
+  }
+ },
+ "align_ahead": 9,
+ "scopes_ahead": 5,
+ "stale_alignment_done": {
+  "n": 13,
+  "stale": 9,
+  "value": 260000
+ },
+ "spend": {
+  "total": 3561.9,
+  "meta": 1566.01,
+  "li": 1995.89
+ },
+ "blueprint": {
+  "pivot_date": "2026-12-22",
+  "offer_floor": 80,
+  "offer_target": 85,
+  "close_floor": 40,
+  "close_target": 50,
+  "by_rep": {
+   "Rian": {
+    "strats_held": 3,
+    "recorded": 1,
+    "dm_present": 0,
+    "offered": 0,
+    "closed": 0,
+    "scope_fallback": 1,
+    "unrecorded": 2
+   },
+   "Saloumeh": {
+    "strats_held": 1,
+    "recorded": 1,
+    "dm_present": 0,
+    "offered": 0,
+    "closed": 0,
+    "scope_fallback": 1,
+    "unrecorded": 0
+   },
+   "Jake": {
+    "strats_held": 0,
+    "recorded": 0,
+    "dm_present": 0,
+    "offered": 0,
+    "closed": 0,
+    "align_bp_closes": 1,
+    "align_bp_cash": 5150
+   }
+  },
+  "team_bp_closes": 1,
+  "team_bp_cash": 5150
+ },
+ "partners_amb": {
+  "week_signed": 0,
+  "mtd_signed": 1,
+  "week_interested": 25
+ }
+}

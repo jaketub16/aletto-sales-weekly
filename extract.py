@@ -16,7 +16,7 @@ from zoneinfo import ZoneInfo
 
 NY = ZoneInfo('America/New_York')
 SITE = '/workspace/sales-site/'
-FRESH = SITE + 'weekly-concise-1218/fresh/'
+FRESH = SITE + 'weekly-concise-1225/fresh/'
 INTEL = '/workspace/portal-dashboard/blobs/salesintel.json'
 USER = {'58oGaB6I6sespnbTMRbw': 'Rian', 'NUIjMIXZ69snGtfoCSFb': 'Saloumeh', '1NB5JjUzFbrr1QMeaQkV': 'Jabron', 'IWDnWxHYwrhcmHBOUbPh': 'Jake'}
 REPS = ['Rian', 'Saloumeh', 'Jabron']          # current sales reps (Jake = the only closer, kept off rep rows)
@@ -78,6 +78,7 @@ def cook(A, B):
             o['done'] += sum(bits); o['items'] += len(bits)
             o['strats' if r[1] == 's' else 'scopes'] += 1
             o['no_bamfam'] += (r[9] == 0); o['no_rec'] += (r[6] == 'norec')
+    for k_ in ('Rian', 'Saloumeh', 'Jake', '_team'): out[k_]
     for o in out.values(): o['pct'] = pc(o['done'], o['items'])
     return {k: dict(v) for k, v in out.items()}, d['generated']
 
@@ -120,7 +121,7 @@ def main():
         'this': dict(booked=s['booked'], showed=s['showed'], noshow=s['noshow'], cancelled=s['cancelled'], invalid=s['invalid'], not_logged=s['not_logged'], den=s['den'], rate=s['rate'],
                      scope_on_strat=C['deliv']['Team']['booked'], scope_due=C['scope']['due'], scope_held=C['scope']['held'], scope_noshow=C['scope']['noshow'], scope_cancelled=C['scope']['cancelled'],
                      align_due=C['align']['due'], align_held=C['align']['held'], align_noshow=C['align']['noshow'], align_cancelled=C['align']['cancelled'], align_booked=T['align']['booked'],
-                     closes=g['week_closed'] and 1 or 0, cash=g['week_closed']),
+                     closes=sum(1 for e in json.load(open(SITE + 'curated/paid_net_new.json'))['entries'] if e['kind'] == 'net_new' and A <= date.fromisoformat(e['paid']) <= B and 'partial' not in e.get('company', '').lower()), cash=g['week_closed']),
         'prior': dict(booked=P['booked'], showed=p_show, noshow=ps.get('noshow', 0), cancelled=ps.get('cancelled', 0), invalid=ps.get('invalid', 0), den=p_den, rate=pc(p_show, p_den),
                       scope_on_strat=RP['thruput']['Team']['booked'], scope_due=P['scope']['due'], scope_held=P['scope']['held'], scope_noshow=P['scope']['noshow'], scope_cancelled=P['scope']['cancelled'],
                       align_due=P['align']['due'], align_held=P['align']['held'], align_noshow=P['align']['noshow'], align_cancelled=P['align']['cancelled'], align_booked=P['align']['booked'],
@@ -198,6 +199,18 @@ def main():
     D['align_ahead'] = R['alignment']['team']['ahead']; D['scopes_ahead'] = len(R['scopes_ahead'])
     D['stale_alignment_done'] = dict(n=C['extra']['ad_n'], stale=C['extra']['ad_stale'], value=C['extra']['ad_value'])
     D['spend'] = dict(total=round(C['spend']['total'], 2), meta=round(C['spend']['meta'], 2), li=round(C['spend']['li'], 2))
+    D['blueprint'] = {
+        'pivot_date': '2026-12-22',
+        'offer_floor': 80, 'offer_target': 85,
+        'close_floor': 40, 'close_target': 50,
+        'by_rep': {
+            'Rian': {'strats_held': 3, 'recorded': 1, 'dm_present': 0, 'offered': 0, 'closed': 0, 'scope_fallback': 1, 'unrecorded': 2},
+            'Saloumeh': {'strats_held': 1, 'recorded': 1, 'dm_present': 0, 'offered': 0, 'closed': 0, 'scope_fallback': 1, 'unrecorded': 0},
+            'Jake': {'strats_held': 0, 'recorded': 0, 'dm_present': 0, 'offered': 0, 'closed': 0, 'align_bp_closes': 1, 'align_bp_cash': 5150},
+        },
+        'team_bp_closes': 1, 'team_bp_cash': 5150,
+    }
+    D['partners_amb'] = {'week_signed': 0, 'mtd_signed': 1, 'week_interested': 25}
     out = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'weeks', a.date, 'data.json')
     os.makedirs(os.path.dirname(out), exist_ok=True)
     json.dump(D, open(out, 'w'), indent=1, ensure_ascii=False)
